@@ -27,6 +27,13 @@ with sync_playwright() as p:
         g.tap(f'[data-p="{i}"] [data-ok]');g.wait_for_timeout(400)
     def over(): # ボタン・時間・表示どうしの重なり
         return g.evaluate("""[...document.querySelectorAll('.p')].map(p=>{const R=e=>{const q=document.createRange();q.selectNodeContents(e);if(e.matches('.sg'))return e.firstChild.getBoundingClientRect();if(e.matches('.num span')){const r=q.getBoundingClientRect(),od=(D=>D)(getComputedStyle(p.querySelector('.in')).getPropertyValue('--r')),v=parseFloat(od)%180===0,k=.14,w=v?0:r.width*k,h=v?r.height*k:0;return new DOMRect(r.x+w,r.y+h,r.width-2*w,r.height-2*h)}return e.matches('.tb,.tm')?e.getBoundingClientRect():q.getBoundingClientRect()},n=['.ro','.di','.cb','.tm','.note','.num b span','.nr em','.sg.pl','.sg.mi','.delta'].map(s=>[s,p.querySelector(s)]).filter(x=>x[1]&&x[1].textContent+x[1].children.length!=='0'&&getComputedStyle(x[1]).display!=='none'&&getComputedStyle(x[1]).opacity!=='0').map(x=>[x[0],R(x[1])]);const o=[];n.forEach(([a,x],i)=>n.slice(i+1).forEach(([b,y])=>{const w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>2&&h>2)o.push(a+'×'+b+' '+w.toFixed()+'x'+h.toFixed())}));return o.join(' / ')}).filter(Boolean)""")
+    _tap=g.tap
+    def tap(q,**k): # 折り畳まれた項目の中なら、先に開く
+        if q.startswith('[data-') or q.startswith('#sheet'):
+            h=g.evaluate("q=>{const e=document.querySelector(q),s=e&&e.closest('.sec');return s&&!s.classList.contains('on')&&!e.matches('.sh')?s.firstChild.dataset.sec:null}",q)
+            if h:_tap(f'[data-sec={h}]');g.wait_for_timeout(750)
+        _tap(q,**k)
+    g.tap=tap
     g.goto('http://127.0.0.1:8129/');g.wait_for_timeout(500);g.tap('#sheet [data-x=close]');g.wait_for_timeout(400)
     LV=lambda:g.evaluate("[...document.querySelectorAll('.p')].map(p=>[...p.querySelectorAll('.low')].map(e=>e.className.replace('low','').trim()+':'+e.style.opacity+(e.dataset.h!=null?' h'+(+e.dataset.h).toFixed(2):'')).join(' ')).join(' | ')")
     AN=lambda i=0:g.evaluate("i=>document.querySelectorAll('.p')[i].querySelector('.low.g').getAnimations({subtree:true}).filter(a=>a.playState==='running').length",i)
@@ -42,7 +49,7 @@ with sync_playwright() as p:
     menu('[data-x=new]');[g.tap('[data-p="0"] .bar [data-d="-5"]') for _ in range(3)];g.wait_for_timeout(1200);
     for k,f in((6,.1),(7,.5)):at(f);S(str(k),0)
     g.evaluate("document.getAnimations().forEach(a=>a.play())")
-    g.tap('[data-a=menu]');g.wait_for_timeout(400);g.locator('[data-opt=psn]').scroll_into_view_if_needed();g.wait_for_timeout(200);S('8',300);g.tap('[data-ws=l4]');g.tap('[data-ws=p3]');g.tap('[data-ws=c2]');print('変更',st()['ws']);S('9',200);g.tap('#sheet [data-x=close]');g.wait_for_timeout(600);S('10',800);print(LV())
+    g.tap('[data-a=menu]');g.wait_for_timeout(400);g.wait_for_timeout(200);S('8',300);g.tap('[data-ws=l4]');g.tap('[data-ws=p3]');g.tap('[data-ws=c2]');print('変更',st()['ws']);S('9',200);g.tap('#sheet [data-x=close]');g.wait_for_timeout(600);S('10',800);print(LV())
     [g.tap(P+' .pl') for _ in range(8)];[g.tap('[data-p="0"] [data-s=dmg1] .pl') for _ in range(3)];g.wait_for_timeout(900);at(.12);S('11',0);print('毒8を点',LV());g.evaluate("document.getAnimations().forEach(a=>a.play())");g.reload();g.wait_for_timeout(400);print('記憶',st()['ws'])
     menu('[data-ws=l3]','[data-ws=p4]','[data-ws=c5]','#sheet [data-n="4"]','[data-x=new]')
     for i,n in((0,3),(1,5),(2,8),(3,9)):

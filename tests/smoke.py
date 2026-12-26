@@ -27,6 +27,13 @@ with sync_playwright() as p:
         g.tap(f'[data-p="{i}"] [data-ok]');g.wait_for_timeout(400)
     def over(): # ボタン・時間・表示どうしの重なり
         return g.evaluate("""[...document.querySelectorAll('.p')].map(p=>{const R=e=>{const q=document.createRange();q.selectNodeContents(e);if(e.matches('.sg'))return e.firstChild.getBoundingClientRect();if(e.matches('.num span')){const r=q.getBoundingClientRect(),od=(D=>D)(getComputedStyle(p.querySelector('.in')).getPropertyValue('--r')),v=parseFloat(od)%180===0,k=.14,w=v?0:r.width*k,h=v?r.height*k:0;return new DOMRect(r.x+w,r.y+h,r.width-2*w,r.height-2*h)}return e.matches('.tb,.tm')?e.getBoundingClientRect():q.getBoundingClientRect()},n=['.ro','.di','.cb','.tm','.note','.num b span','.nr em','.sg.pl','.sg.mi','.delta'].map(s=>[s,p.querySelector(s)]).filter(x=>x[1]&&x[1].textContent+x[1].children.length!=='0'&&getComputedStyle(x[1]).display!=='none'&&getComputedStyle(x[1]).opacity!=='0').map(x=>[x[0],R(x[1])]);const o=[];n.forEach(([a,x],i)=>n.slice(i+1).forEach(([b,y])=>{const w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>2&&h>2)o.push(a+'×'+b+' '+w.toFixed()+'x'+h.toFixed())}));return o.join(' / ')}).filter(Boolean)""")
+    _tap=g.tap
+    def tap(q,**k): # 折り畳まれた項目の中なら、先に開く
+        if q.startswith('[data-') or q.startswith('#sheet'):
+            h=g.evaluate("q=>{const e=document.querySelector(q),s=e&&e.closest('.sec');return s&&!s.classList.contains('on')&&!e.matches('.sh')?s.firstChild.dataset.sec:null}",q)
+            if h:_tap(f'[data-sec={h}]');g.wait_for_timeout(750)
+        _tap(q,**k)
+    g.tap=tap
     g.goto('http://127.0.0.1:8129/');g.wait_for_timeout(500);g.tap('#sheet [data-x=close]');g.wait_for_timeout(400)
     n=lambda f:(lambda a:(f(),g.wait_for_timeout(250),g.evaluate('__n')-a)[2])(g.evaluate('__n'))
     LOW=lambda:g.evaluate("[...document.querySelectorAll('.p')].map(p=>[...p.querySelectorAll('.low')].map(e=>(+getComputedStyle(e).opacity).toFixed(2)+(e.classList.contains('on')?'鼓動':'')).join(' ')).join(' | ')")
@@ -52,7 +59,7 @@ with sync_playwright() as p:
     for _ in range(3):g.tap('[data-p="0"] [data-s=dmg1] .pl')
     g.wait_for_timeout(1300);print('21',LOW())
     # 色
-    menu('[data-x=new]');g.tap('[data-a=menu]');g.wait_for_timeout(400);g.locator('#sheet [data-bt="2"]').scroll_into_view_if_needed();g.tap('#sheet [data-bt="2"]');g.tap('#sheet [data-bs="2"]');S('7',300);print('速さ強さ',st()['bt'],st()['bs']);g.tap('[data-x=color]');g.wait_for_timeout(400);S('8',200);g.tap('[data-cw="0"]');g.tap('[data-pal="赤マナ"]');g.tap('[data-cw="1"]');g.tap('[data-pal="青黒"]');S('9',500);print(st()['pc'][:2]);g.tap('#sheet [data-x=close]');S('10',600);g.tap('[data-p="1"] .di');S('11',1800);g.touchscreen.tap(12,300);g.wait_for_timeout(400)
+    menu('[data-x=new]');g.tap('[data-a=menu]');g.wait_for_timeout(400);g.tap('#sheet [data-bt="2"]');g.tap('#sheet [data-bs="2"]');S('7',300);print('速さ強さ',st()['bt'],st()['bs']);g.tap('[data-x=color]');g.wait_for_timeout(400);S('8',200);g.tap('[data-cw="0"]');g.tap('[data-pal="赤マナ"]');g.tap('[data-cw="1"]');g.tap('[data-pal="青黒"]');S('9',500);print(st()['pc'][:2]);g.tap('#sheet [data-x=close]');S('10',600);g.tap('[data-p="1"] .di');S('11',1800);g.touchscreen.tap(12,300);g.wait_for_timeout(400)
     g.tap('[data-a=menu]');g.wait_for_timeout(350);g.tap('[data-x=color]');g.wait_for_timeout(350);g.tap('[data-x=pc0]') if g.locator('[data-x=pc0]').count() else print('全員側');g.tap('[data-cw="-1"]');names=['白青','青黒','黒赤','赤緑','緑白','白黒','青赤','黒緑','赤白','緑青']
     for k,nm in enumerate(names):
         g.tap(f'[data-pal="{nm}"]');g.wait_for_timeout(450);g.evaluate("document.querySelector('#stage').classList.remove('open')");S('d%d'%k,500);g.evaluate("document.querySelector('#stage').classList.add('open')");g.wait_for_timeout(450)
