@@ -27,44 +27,41 @@ with sync_playwright() as p:
         g.tap(f'[data-p="{i}"] [data-ok]');g.wait_for_timeout(400)
     def over(): # ボタン・時間・表示どうしの重なり
         return g.evaluate("""[...document.querySelectorAll('.p')].map(p=>{const R=e=>{const q=document.createRange();q.selectNodeContents(e);if(e.matches('.sg'))return e.firstChild.getBoundingClientRect();if(e.matches('.num span')){const r=q.getBoundingClientRect(),od=(D=>D)(getComputedStyle(p.querySelector('.in')).getPropertyValue('--r')),v=parseFloat(od)%180===0,k=.14,w=v?0:r.width*k,h=v?r.height*k:0;return new DOMRect(r.x+w,r.y+h,r.width-2*w,r.height-2*h)}return e.matches('.tb,.tm')?e.getBoundingClientRect():q.getBoundingClientRect()},n=['.ro','.di','.cb','.tm','.note','.num b span','.nr em','.sg.pl','.sg.mi','.delta'].map(s=>[s,p.querySelector(s)]).filter(x=>x[1]&&x[1].textContent+x[1].children.length!=='0'&&getComputedStyle(x[1]).display!=='none'&&getComputedStyle(x[1]).opacity!=='0').map(x=>[x[0],R(x[1])]);const o=[];n.forEach(([a,x],i)=>n.slice(i+1).forEach(([b,y])=>{const w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>2&&h>2)o.push(a+'×'+b+' '+w.toFixed()+'x'+h.toFixed())}));return o.join(' / ')}).filter(Boolean)""")
-    g.goto('http://127.0.0.1:8129/');g.wait_for_timeout(500);g.tap('#sheet [data-x=close]');S('1');print('引き継ぎ',V(),T(),[x['a'] for x in st()['ps']],[x['f'] for x in st()['ps']])
-    print('遅い2回',dbl(0,600),'速い2回→',dbl(0),'もう一度',dbl(0));g.tap('[data-p="0"] .sg.pl');print('+1',V(),[(h.get('from'),h.get('to')) for h in st()['hist'][:3]])
-    g.tap('[data-a=menu]');g.wait_for_timeout(450);S('2',0);g.fill('#stv','35');g.press('#stv','Enter');g.wait_for_timeout(100);g.tap('[data-st="1"]');shut();print('36へ',dbl(0),dbl(1))
-    g.tap('[data-a=menu]');g.wait_for_timeout(450);g.fill('#stv','0');g.press('#stv','Enter');print('0は拒否',g.input_value('#stv'),g.inner_text('#toast'));g.tap('[data-life="20"]');shut()
-    # flags
-    fl=lambda:[(x['a'],[k for k in x['f'] if x['f'][k]]) for x in st()['ps']]
-    pick(1,'mon','ini','exp','tax');S('3');print('追加直後',fl());g.tap('[data-p="1"] [data-s=mon]');S('4');print('相手がオン',fl());g.tap('[data-p="1"] [data-s=mon]');g.tap('[data-p="0"] [data-s=mon]');print('戻す',fl())
-    g.tap('[data-p="0"] .cb');g.tap('[data-p="0"] [data-add=energy]');S('5');g.tap('[data-p="0"] .no');print('やめる',fl()[0]);pick(0,'energy','poison','ini');print('追加と外す',fl()[0],[ (h.get('note'),h.get('path')) for h in st()['hist'][:2]])
-    # timer
-    g.tap('.pp');t=T();g.wait_for_timeout(1300);S('6',0);print('停止',t==T(),T());g.tap('.pp');g.wait_for_timeout(1300);print('再開',T());g.tap('[data-a=finish]');S('7');g.tap('[data-a=finish]');g.wait_for_timeout(400);print('新規',V(),T(),fl())
-    # dice
-    for i,n in((0,'8'),(1,'9')):
-        g.tap(f'[data-p="{i}"] .di');g.wait_for_timeout(1700);S(n,0);g.touchscreen.tap(12,300);g.wait_for_timeout(400)
-    print('重なり n2',over())
-    g.tap('[data-ro="0"]');S('10',800);print('横向き',over());g.tap('[data-p="0"] .di');g.wait_for_timeout(500);g.tap('[data-cnt="6"]');g.wait_for_timeout(1800);S('11',0);g.touchscreen.tap(12,300);g.wait_for_timeout(400)
-    menu('[data-opt=cs]','#sheet [data-n="4"]','[data-x=new]');S('12');print('n4',over(),V())
-    pick(0,'mon','ini','poison');pick(1,'dmg0','dmg2','dmg3','poison','energy','ini');pick(2,'mon');g.tap('[data-p="2"] [data-s=mon]')
-    for _ in range(13):g.tap('[data-p="0"] .bar [data-d="5"]')
-    for _ in range(8):g.tap('[data-p="2"] .bar [data-d="-5"]')
-    g.tap('[data-p="3"] .cb');S('13');g.tap('[data-p="3"] .no');print('n4+',over());g.tap('[data-p="1"] .di');g.wait_for_timeout(400);g.tap('[data-k=first]');g.wait_for_timeout(1700);S('14',0);g.touchscreen.tap(8,300);g.wait_for_timeout(400);g.tap('[data-ro="3"]');g.wait_for_timeout(700);S('15');print('n4縦長',over())
-    menu('#sheet [data-n="3"]','[data-x=new]');S('16');print('n3',over())
-    menu('#sheet [data-n="1"]','[data-x=new]');pick(0,'poison','energy','mon','ini','tax');g.tap('[data-s=mon]');S('17');print('n1',over(),dbl(0))
-    menu('[data-ori=land]');g.set_viewport_size({'width':844,'height':390});S('18');print('n1横',over());menu('#sheet [data-n="2"]','[data-x=new]');pick(1,'poison','mon');S('19');g.tap('[data-p="1"] .di');g.wait_for_timeout(1700);S('20',0);g.touchscreen.tap(400,8);g.wait_for_timeout(400);menu('#sheet [data-n="4"]','[data-x=new]');S('21');print('n4横',over())
+    g.goto('http://127.0.0.1:8129/');g.wait_for_timeout(500);g.tap('#sheet [data-x=close]');g.wait_for_timeout(400)
+    cd=c.new_cdp_session(g);ev=lambda t,*p:cd.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':[{'x':x,'y':y} for x,y in p]})
+    def flick(dx,dy,shot=None):
+        r=g.locator('[data-al]').bounding_box();x,y=r['x']+26,r['y']+26;ev('touchStart',(x,y))
+        for k in range(1,5):ev('touchMove',(x+dx*k/4,y+dy*k/4))
+        if shot:S(shot,350)
+        ev('touchEnd');g.wait_for_timeout(1000);return DR()
+    DR=lambda:g.evaluate("[...document.querySelectorAll('.in')].map(e=>((parseFloat(e.style.getPropertyValue('--r'))%360)+360)%360).join()+' nav'+document.querySelector('nav').style.getPropertyValue('--nr')+' ov'+document.querySelector('#ov').style.getPropertyValue('--od')")
+    LB=lambda:g.inner_text('nav [data-a=finish]').strip()+'/'+T()+'/'+g.evaluate("document.querySelector('.nr em').textContent")
+    def big():r=0
+    # 開始→終了→リセット
+    print('起動(前の続き)',LB());g.tap('[data-a=finish]');g.wait_for_timeout(300);print('終了',LB());g.tap('[data-a=finish]');S('1');print('リセット',LB(),V());g.wait_for_timeout(1300);print('待っても',LB());g.tap('[data-a=finish]');g.wait_for_timeout(1300);print('開始',LB());g.reload();g.wait_for_timeout(500);print('開き直し',LB())
+    menu('[data-x=new]');print('新しい対戦',LB());g.tap('.pp');g.wait_for_timeout(1300);print('真ん中で開始',LB());g.tap('.pp');print('止める',LB());g.tap('.pp')
     # 向き
-    NR=lambda:g.evaluate("getComputedStyle(document.querySelector('nav')).getPropertyValue('--nr')")
-    g.set_viewport_size({'width':390,'height':844});menu('[data-ori=port]','#sheet [data-n="2"]','[data-x=new]');print('nav 向かい合わせ',NR());g.tap('[data-ro="0"]');g.wait_for_timeout(700);print('ばらばら',NR());g.tap('[data-ro="0"]');S('22',900);print('全員180',NR(),over())
-    for i in(0,1):g.tap(f'[data-ro="{i}"]');g.wait_for_timeout(650)
-    S('23',900);print('全員270',NR(),over());g.reload();g.wait_for_timeout(500);print('開き直し',NR())
-    for i in(0,1):g.tap(f'[data-ro="{i}"]');g.wait_for_timeout(650)
-    S('24',900);print('全員0',NR())
-    menu('#sheet [data-n="4"]','[data-x=new]')
-    for i in range(4):
-        while g.evaluate(f"document.querySelector('[data-p=\"{i}\"] .in').style.getPropertyValue('--r')")!='0deg':g.tap(f'[data-ro="{i}"]');g.wait_for_timeout(700)
-    menu('[data-opt=cs]');pick(1,'poison','mon','energy','rad');g.tap('.pp');g.evaluate("(()=>{})()");S('25');print('n4全員0',over());g.tap('.pp')
-    g.evaluate("document.querySelectorAll('.tm').forEach(e=>{e.classList.add('h','ms');e.firstChild.textContent='1:23:45';e.children[1].hidden=false;e.children[1].textContent='.67'})");g.tap('[data-a=pause]');print('時:分:秒の幅',g.evaluate("[...document.querySelectorAll('.tm')].map(e=>e.scrollWidth+'/'+e.clientWidth).join()"))
+    print('下',flick(0,60,'2'));g.tap('[data-al]');S('3',500);print('左',flick(-60,5));S('4');g.tap('[data-a=menu]');S('5');g.tap('#sheet [data-x=close]');g.wait_for_timeout(400);print('上',flick(4,-60));g.tap('[data-a=menu]');S('6');g.tap('#sheet [data-n="4"]');g.tap('[data-x=new]');g.wait_for_timeout(500);print('4人 右',flick(60,0));S('7');print('重なり',over());print('短いなぞり',flick(5,5))
+    print('記憶',st()['dir']);g.tap('[data-ro="0"]');g.wait_for_timeout(700);print('1人だけ回す',DR());flick(0,60)
+    # カウントダウン
+    g.tap('[data-a=menu]');g.wait_for_timeout(450);g.tap('[data-down="1"]');g.wait_for_timeout(200);g.locator('#tmv').scroll_into_view_if_needed();S('8');g.tap('#sheet [data-n="2"]');g.tap('[data-x=new]');g.wait_for_timeout(500);print('50分',LB());g.tap('[data-a=finish]');[(g.wait_for_timeout(500),print('動く',LB(),json.loads(g.evaluate("localStorage.getItem('mtg-life')"))['run'],g.evaluate('Date.now()'))) for _ in range(5)]
+    def warp(el):
+        g.evaluate("(el)=>{const s=JSON.parse(localStorage.getItem('mtg-life'));s.el=el;s.run=Date.now();window.__s=JSON.stringify(s);}",el);z=g.evaluate("window.__s");h=c.new_page();h.goto('http://127.0.0.1:8129/書体ライセンス.txt');g.goto('about:blank');h.evaluate("z=>localStorage.setItem('mtg-life',z)",z);h.close();g.goto('http://127.0.0.1:8129/');g.wait_for_timeout(300)
+    st();warp(45*60000-1500);print('残り5分前',LB());S('9',1700);print('5分',LB(),g.inner_text('#toast'),g.evaluate("document.querySelector('.tm').className"))
+    st();warp(50*60000-1000);S('10',1700);print('0',LB(),g.inner_text('#toast'),g.evaluate("document.querySelector('.tm').className"))
+    menu('[data-opt=cs]');print('重なり',over(),g.evaluate("[...document.querySelectorAll('.tm')].map(e=>e.scrollWidth+'/'+e.clientWidth).join()"))
+    # 低ライフ
+    menu('[data-life="20"]','[data-down="0"]','[data-opt=cs]','[data-x=new]')
+    for _ in range(3):g.tap('[data-p="0"] .bar [data-d="-5"]')
+    for _ in range(4):g.tap('[data-p="1"] .bar [data-d="-5"]')
+    g.wait_for_timeout(300);a=g.evaluate("getComputedStyle(document.querySelector('.low')).opacity");S('11',1800);print('5以下 途中',a,'最後',g.evaluate("[...document.querySelectorAll('.low')].map(e=>getComputedStyle(e).opacity).join()"));g.tap('[data-p="0"] .sg.pl');g.wait_for_timeout(1900);print('6',g.evaluate("getComputedStyle(document.querySelector('.low')).opacity"));g.tap('[data-p="0"] .sg.mi')
+    menu();g.tap('[data-a=menu]');g.wait_for_timeout(400);g.tap('[data-x=color]');g.wait_for_timeout(300);g.tap('[data-pal="白黒"]');g.tap('#sheet [data-x=close]');S('12',1900)
+    menu('[data-ori=land]');g.set_viewport_size({'width':844,'height':390});S('13');print('横 右',flick(60,0));g.tap('[data-a=menu]');S('14');g.tap('#sheet [data-x=close]');g.wait_for_timeout(400);print('横 左',flick(-60,0));S('15');print('重なり',over())
+    g.set_viewport_size({'width':360,'height':640});menu('[data-ori=port]');S('16');print('360幅',over(),g.evaluate("[...document.querySelectorAll('nav button')].map(e=>{const r=e.getBoundingClientRect();return Math.round(r.left)+'-'+Math.round(r.right)}).join()"))
+    # 端末だけ横にした(中の並びは縦のまま)
     print('err',er,g.evaluate("localStorage.getItem('mtg-life-err')"));b.close()
 def mk(l,w,h,c):
     o=Image.new('RGB',((w+8)*c,(h+8)*-(-len(l)//c)),'#777')
     for i,n in enumerate(l):o.paste(Image.open(f'u{n}.png').resize((w,h),1),(i%c*(w+8)+4,i//c*(h+8)+4))
     return o
-mk(['1','2','3','4','5','6','7','8'],390,844,4).save('q1.png');mk(['9','10','11','12','13','14','15','16'],390,844,4).save('q2.png');mk(['18','19','20','21'],844,390,2).save('q3.png');mk(['17','22','23','24','25'],390,844,5).save('q4.png')
+mk(['1','2','3','4','5','6','7','8'],390,844,4).save('q1.png');mk(['9','10','11','12'],390,844,4).save('q2.png');mk(['13','14','15'],844,390,2).save('q3.png');Image.open('u16.png').save('q4.png')
