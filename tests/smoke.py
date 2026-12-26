@@ -47,12 +47,12 @@ with sync_playwright() as p:
     g.wait_for_timeout(1300)
     # 拍ごとの見え方
     for k,f in enumerate((0,.13,.35,.8)):
-        g.evaluate("f=>document.getAnimations().filter(a=>a.animationName==='beat').forEach(a=>{a.pause();a.currentTime=1400*(3+f)+(+a.effect.getTiming().delay)})",f);S('b%d'%k,60)
-    g.evaluate("document.getAnimations().filter(a=>a.animationName==='beat').forEach(a=>a.play())")
+        g.evaluate("f=>document.getAnimations().filter(a=>a.animationName==='bt').forEach(a=>{a.pause();a.currentTime=1400*(3+f)+(+a.effect.getTiming().delay)})",f);S('b%d'%k,60)
+    g.evaluate("document.getAnimations().filter(a=>a.animationName==='bt').forEach(a=>a.play())")
     for _ in range(3):g.tap('[data-p="0"] [data-s=dmg1] .pl')
     g.wait_for_timeout(1300);print('21',LOW())
     # 色
-    menu('[data-x=new]');g.tap('[data-a=menu]');g.wait_for_timeout(400);g.locator('.bp').scroll_into_view_if_needed();g.tap('#sheet [data-bt="2"]');g.tap('#sheet [data-bs="2"]');S('7',300);print('速さ強さ',st()['bt'],st()['bs']);g.tap('[data-x=color]');g.wait_for_timeout(400);S('8',200);g.tap('[data-cw="0"]');g.tap('[data-pal="赤マナ"]');g.tap('[data-cw="1"]');g.tap('[data-pal="青黒"]');S('9',500);print(st()['pc'][:2]);g.tap('#sheet [data-x=close]');S('10',600);g.tap('[data-p="1"] .di');S('11',1800);g.touchscreen.tap(12,300);g.wait_for_timeout(400)
+    menu('[data-x=new]');g.tap('[data-a=menu]');g.wait_for_timeout(400);g.locator('#sheet [data-bt="2"]').scroll_into_view_if_needed();g.tap('#sheet [data-bt="2"]');g.tap('#sheet [data-bs="2"]');S('7',300);print('速さ強さ',st()['bt'],st()['bs']);g.tap('[data-x=color]');g.wait_for_timeout(400);S('8',200);g.tap('[data-cw="0"]');g.tap('[data-pal="赤マナ"]');g.tap('[data-cw="1"]');g.tap('[data-pal="青黒"]');S('9',500);print(st()['pc'][:2]);g.tap('#sheet [data-x=close]');S('10',600);g.tap('[data-p="1"] .di');S('11',1800);g.touchscreen.tap(12,300);g.wait_for_timeout(400)
     g.tap('[data-a=menu]');g.wait_for_timeout(350);g.tap('[data-x=color]');g.wait_for_timeout(350);g.tap('[data-x=pc0]') if g.locator('[data-x=pc0]').count() else print('全員側');g.tap('[data-cw="-1"]');names=['白青','青黒','黒赤','赤緑','緑白','白黒','青赤','黒緑','赤白','緑青']
     for k,nm in enumerate(names):
         g.tap(f'[data-pal="{nm}"]');g.wait_for_timeout(450);g.evaluate("document.querySelector('#stage').classList.remove('open')");S('d%d'%k,500);g.evaluate("document.querySelector('#stage').classList.add('open')");g.wait_for_timeout(450)

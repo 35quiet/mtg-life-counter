@@ -41,13 +41,25 @@ svg{display:block}.ln{fill:none;stroke:currentColor;stroke-width:1.75;stroke-lin
 @keyframes spin{0%{opacity:1}95%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
 .face{position:absolute;inset:1.5px;border-radius:24.5px;overflow:hidden;background:var(--face)}
 /* ライフが5以下:ふちから色がにじむ */
-.low{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
-.low i{--k:var(--dc);position:absolute;inset:-50%;transform:scale(.72);background:radial-gradient(ellipse closest-side,transparent 34%,color-mix(in srgb,var(--k) 62%,transparent) 68%,color-mix(in srgb,var(--k) 96%,transparent) 100%)}.low.g i{--k:var(--pg)}.low.v i{--k:var(--vc)}
-/* 鼓動:1回ずつ「ドッ……ドッ……」。打つたびに、ふちの色が外から内へ押し寄せて引いていく */
-.low.on i{animation:beat var(--bt,1.4s) infinite;will-change:transform,opacity}.low.g.on i{animation-delay:calc(var(--bt,1.4s)*-.33)}.low.v.on i{animation-delay:calc(var(--bt,1.4s)*-.66)}
-@keyframes beat{0%{transform:scale(1.04);opacity:.45;animation-timing-function:cubic-bezier(.12,.9,.25,1)}13%{transform:scale(var(--bs,.62));opacity:1;animation-timing-function:cubic-bezier(.45,0,.35,1)}62%,100%{transform:scale(1.04);opacity:.45}}
+.low{--k:var(--dc);--dl:0s;position:absolute;inset:0;overflow:hidden;border-radius:inherit;opacity:0;transition:opacity .9s ease}.low.g{--k:var(--pg);--dl:calc(var(--bt,1.4s)*-.33)}.low.v{--k:var(--vc);--dl:calc(var(--bt,1.4s)*-.66)}.low>*{position:absolute}
+/* 拍動は1回ずつ「ドッ……ドッ……」。.on のときだけ動く */
+@keyframes bt{0%{opacity:.13;animation-timing-function:cubic-bezier(.12,.9,.25,1)}12%{opacity:calc(var(--pk,1)*var(--pw,.85));animation-timing-function:cubic-bezier(.4,0,.4,1)}67%,100%{opacity:.13}}
+/* 枠:線が灯り、内側へ光が漏れる */
+.w2 i{inset:0;border-radius:inherit;border:max(2.5px,calc(.9cqmin + 1.3cqmin*var(--lv,0))) solid var(--k);opacity:.8}.w2 u{inset:0;border-radius:inherit;box-shadow:inset 0 0 calc(8cqmin + 13cqmin*var(--lv,0)) calc(.6cqmin + 2.2cqmin*var(--lv,0)) var(--k);opacity:.5}.w2.on u{animation:bt var(--bt,1.4s) infinite var(--dl)}
+/* 点:背景と同じ位置の点が、外から内へ順に灯る */
+.w3 i{inset:0;background:radial-gradient(circle,var(--k) 2.9px,transparent 3.6px) 0 0/13px 13px;opacity:.5;-webkit-mask:var(--m);mask:var(--m)}.w3 i:nth-child(1){--m:radial-gradient(ellipse at center,transparent 58%,#000 66%)}.w3 i:nth-child(2){--m:radial-gradient(ellipse at center,transparent 47%,#000 55%,#000 59%,transparent 66%)}.w3 i:nth-child(3){--m:radial-gradient(ellipse at center,transparent 35%,#000 43%,#000 48%,transparent 55%);--pk:calc(.25 + .75*var(--lv,0))}
+.w3.on i{animation:bt var(--bt,1.4s) infinite var(--dl)}.w3.on i:nth-child(2){animation-delay:calc(var(--dl) + .09s)}.w3.on i:nth-child(3){animation-delay:calc(var(--dl) + .18s)}
+/* 満ちる:拍動しない。水位は値で決まり、変わったときだけ揺れる。プレイヤーから見て下から */
+.lqw{left:50%;top:50%;width:100cqw;height:100cqh;transform:translate(-50%,-50%) rotate(var(--fr,0deg));transition:transform .5s var(--spring);overflow:hidden}.side .lqw{width:100cqh;height:100cqw}.n1 .lqw,.wx .lqw{width:100cqw;height:100cqh;transform:translate(-50%,-50%)}
+.lq{position:absolute;inset:0;transform:translateY(calc((100% - var(--cb2,0px))*(1 - var(--h,0))));transition:transform 1.25s cubic-bezier(.3,1.55,.45,1)}.lq em{position:absolute;inset:0 0 -40%;background:color-mix(in srgb,var(--k) 50%,transparent)}
+.lq svg{position:absolute;left:0;bottom:100%;width:200%;height:9px;margin-bottom:-.4px;fill:color-mix(in srgb,var(--k) 50%,transparent);transform-origin:50% 100%}.lq svg+svg{height:14px;opacity:.55}
+/* 輪:枠が外から中へ縮んで消える */
+.w5 i{inset:0;border-radius:inherit;border:max(2.5px,calc(1.1cqmin + 1.4cqmin*var(--lv,0))) solid var(--k);opacity:0}.w5.on i{animation:rg var(--bt,1.4s) infinite var(--dl)}.w5.on i:nth-child(2){animation-delay:calc(var(--dl) + .15s)}.w5.on i:nth-child(3){animation-delay:calc(var(--dl) + .3s);--pk:var(--lv,0)}.w5 u{inset:0;border-radius:inherit;box-shadow:inset 0 0 0 max(2px,.9cqmin) color-mix(in srgb,var(--k) 65%,transparent)}
+@keyframes rg{0%{transform:scale(1.02);opacity:calc(var(--pk,1)*var(--pw,.85));animation-timing-function:cubic-bezier(.15,.7,.3,1)}66%,100%{transform:scale(var(--bs,.62));opacity:0}}
+/* 選ぶ欄の見本 */
+.wsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 6px}.wsg button{font-size:12px;font-weight:700;border-radius:15px;border:1px solid var(--bord);background:var(--hov);padding:5px 5px 7px}.wsg button[aria-pressed=true]{background:var(--ink);color:#0A0A0A}.wx{position:relative;display:block;height:58px;margin-bottom:5px;border-radius:11px;background:#0E0E0E;overflow:hidden;container-type:size}.wx .low{opacity:1;--lv:.6;--h:.55;--dc:#FF4757;--pg:#2ED573;--vc:#9B5CFF}
 .duo{position:absolute;inset:0;background:linear-gradient(135deg,transparent 36%,var(--duo,transparent) 80%);opacity:.92}
-.bp{position:relative;height:74px;margin-top:8px;border-radius:15px;border:1px solid var(--bord);background:#0E0E0E;overflow:hidden;display:grid;place-items:center;font-size:12px;color:var(--sub)}.bp .low{--dc:#FF4757;opacity:.95}.bp span{position:relative}
+
 /* 波紋:色の輪を下で広げ、点の形に穴を開けた面を上に重ねる(拡大と透明度だけなので軽い) */
 .wv{position:absolute;left:50%;top:50%;width:180cqmax;height:180cqmax;margin:-90cqmax 0 0 -90cqmax;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(circle closest-side,transparent 30%,var(--w) 72%,var(--w) 82%,transparent)}
 .under{position:absolute;inset:0;background:var(--dt);overflow:hidden}.hole{position:absolute;inset:0;background:radial-gradient(circle,transparent 1.1px,var(--face) 1.7px) 0 0/13px 13px}
@@ -60,7 +72,7 @@ svg{display:block}.ln{fill:none;stroke:currentColor;stroke-width:1.75;stroke-lin
 .tm{position:absolute;left:calc(50% - 47px);width:94px;top:9px;height:46px;border-radius:16px;border:1px solid var(--line);background:var(--ab);color:var(--abf);display:flex;align-items:center;justify-content:center;pointer-events:none;font:600 23px/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .25s,border-color .25s}.tm small{font-size:.62em;align-self:center;padding-top:.36em}.tm.h,.tm.ms{font-size:21px}.tm.h.ms{font-size:18px}.tm.off{color:var(--ac);border-color:var(--ac)}.tm.soon{color:var(--dc);border-color:var(--dc)}.tm.late{background:var(--dc);color:var(--dci);border-color:var(--dc)}
 .nr{position:absolute;left:0;right:0;top:58px;height:18px;display:flex;justify-content:center;gap:8px;pointer-events:none;line-height:18px;font-size:12px;white-space:nowrap}.nr em{font-style:normal;font-weight:700;color:var(--ac);background:var(--ab);padding:0 8px;border-radius:99px}
 .note{color:var(--sb)}.note:empty,.nr em:empty{display:none}.note.ng{padding:0 9px;border-radius:99px;background:#C9363B;color:#fff;font-weight:700}
-.delta{position:absolute;left:64px;top:18px;pointer-events:none;font:600 27px/28px var(--num);opacity:0;transition:opacity .3s}.delta.v{opacity:1}.delta.u{color:var(--uc)}.delta.d{color:var(--dc)}
+.delta{padding:0 6px;margin-left:-4px;border-radius:9px;background:var(--face);position:absolute;left:64px;top:18px;pointer-events:none;font:600 27px/28px var(--num);opacity:0;transition:opacity .3s}.delta.v{opacity:1}.delta.u{color:var(--uc)}.delta.d{color:var(--dc)}
 .mn{position:absolute;inset:0}
 /* 数字の真ん中:すばやく2回押すと、決めた値に戻る */
 .mid{position:absolute;left:24cqw;right:24cqw;top:0;bottom:0;pointer-events:auto;border-radius:20px;outline-offset:-4px!important}
@@ -197,8 +209,8 @@ input[type=color]{width:52px;height:36px;padding:0;border:1px solid var(--bord);
 
 <script>
 {
-const VER='2.10';
-const NEWS=[['2.10',['音をすべてなくしました(操作の音・残り時間のお知らせ音)']],['2.9',['プレイヤーごとに、マナの色を選べます','2色の組み合わせの配色を10種類追加','自分のカウンターに、37種類の絵を付けられます','統率者ダメージが18以上で、エリアが紫色に鼓動します','鼓動を1回ずつに変更。外から色がグッと入ってきます。速さと強さを選べます','制限時間モードのボタンを追加。初めは公式大会と同じ50分です','操作の音を追加(オン・オフと音量はメニューの「サウンド」)']],['2.8',['アプリ全体の色に、マナの色(白・青・黒・赤・緑・無色・多色)を追加。明度と彩度はスライダーで調整できます','名前を自由に付けられるカウンター(6個まで)','毒が8以上で、エリアが緑色に鼓動します。残りライフの赤色も鼓動するようになりました','色が変わり始めるライフの値を決められます','カウントダウンの残り5分と時間切れを、音でも知らせます']],['2.7',['メニューの隣に、全員の向きをそろえるボタンを追加。上でなぞった方向が文字の下側になります','全員が同じ向きのとき、メニューやお知らせもその向きで出ます','制限時間から減っていくカウントダウン。残り5分で枠の色が変わります(メニューの「時間」で切り替え)','左のボタンが 開始→終了→リセット の順に切り替わります。新しい対戦は、開始を押すまで時間が動きません','ライフが5以下になると、エリアの色がじわっと変わります']],['2.6',['時間にも、ボタンと同じ枠を付けました','時間はどの向き・人数でも、エリアの上の端に、ほかのボタンと並んで出ます','全員が同じ向きになると、真ん中のボタンの絵もその向きに回ります']],['2.5',['ライフの数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで自由に決められます','統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります','カウンターをいくつでも選んで、OKでまとめて追加できます','時間を、それぞれのエリアの上の真ん中に表示','画面の真ん中は、時間のスタート・ストップのボタンに','ダイスのボタンを各エリアへ。押した人の向きで結果が出ます']],['2.4',['ダイヤルの目盛りや数字を押すと、そこが真ん中に来ます','ダイヤルの重さを3段階で選べます','ダイスを6個まで同時に振れます','時間の一時停止と、試合終了ボタン','時間を1/100秒まで出せます','数字の書体を8種類から選べます','カウンターがダイヤルの下に並ぶ形に変更']],['2.3',['ダイヤルの数字を、今のライフと同じ数字に変更','経過時間を真ん中に配置','+と−を大きくし、位置を固定','1人用も、カウンターをボタンから追加する形に','カウンターのアイコンと数字を大きく','数字の上下タップ、「開始から」の表示、履歴ボタンをなくしました(履歴はメニューの中)']],['2.2',['ダイヤルに数字を追加(開始ライフが0、右が+、10ごと)','数字の右に+、左に−のボタン。上下のタップもそのまま使えます','カウンターをなぞって並べ替え','カウンターを1つ選ぶと、自動で元の画面に戻ります','カウンターにも動きと色の広がり','ダイスはでたらめな数字が高速で入れ替わります。枠は動きません','パーツごと・カウンターごとに、並んだ色から選べます']],['2.1',['スライダーを、どこまでも回せるダイヤルに変更','エリアを回すボタン(押すと時計回り、なぞると自由に回転)','追加したカウンターがダイヤルの上に並びます','数字の上半分で増え、下半分で減ります','増えると緑、減ると赤が広がります','描画を最大120fpsに','傾き検知・プレイヤー名・「戻す」ボタンをなくしました']],['2.0',['1人用と3人対戦を追加(最大4人)','スライダーと±5ボタン','経過時間の表示(押すと上下が逆になります)','ふわっと出るダイス。タップで消えます','カウンターを12種類に増やし、アイコンを付けました','縦向き・横向きの切り替え','パーツごとの配色と、アニメーションのオン・オフ','グラフとターンの表示はなくしました']],['1.0',['2人対戦と4人の統率者戦','履歴と「戻す」、続きから再開']]];
+const VER='2.11';
+const NEWS=[['2.11',['警告色の出方を作り直しました。ライフは「点」、毒は「満ちる」、統率者ダメージは「輪」です','出方は、それぞれ 枠・点・満ちる・輪 から選べます(メニューの「危ないときの色」)','「満ちる」は拍動せず、数字が変わるたびに水位が上がり下がりします']],['2.10',['音をすべてなくしました(操作の音・残り時間のお知らせ音)']],['2.9',['プレイヤーごとに、マナの色を選べます','2色の組み合わせの配色を10種類追加','自分のカウンターに、37種類の絵を付けられます','統率者ダメージが18以上で、エリアが紫色に鼓動します','鼓動を1回ずつに変更。外から色がグッと入ってきます。速さと強さを選べます','制限時間モードのボタンを追加。初めは公式大会と同じ50分です','操作の音を追加(オン・オフと音量はメニューの「サウンド」)']],['2.8',['アプリ全体の色に、マナの色(白・青・黒・赤・緑・無色・多色)を追加。明度と彩度はスライダーで調整できます','名前を自由に付けられるカウンター(6個まで)','毒が8以上で、エリアが緑色に鼓動します。残りライフの赤色も鼓動するようになりました','色が変わり始めるライフの値を決められます','カウントダウンの残り5分と時間切れを、音でも知らせます']],['2.7',['メニューの隣に、全員の向きをそろえるボタンを追加。上でなぞった方向が文字の下側になります','全員が同じ向きのとき、メニューやお知らせもその向きで出ます','制限時間から減っていくカウントダウン。残り5分で枠の色が変わります(メニューの「時間」で切り替え)','左のボタンが 開始→終了→リセット の順に切り替わります。新しい対戦は、開始を押すまで時間が動きません','ライフが5以下になると、エリアの色がじわっと変わります']],['2.6',['時間にも、ボタンと同じ枠を付けました','時間はどの向き・人数でも、エリアの上の端に、ほかのボタンと並んで出ます','全員が同じ向きになると、真ん中のボタンの絵もその向きに回ります']],['2.5',['ライフの数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで自由に決められます','統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります','カウンターをいくつでも選んで、OKでまとめて追加できます','時間を、それぞれのエリアの上の真ん中に表示','画面の真ん中は、時間のスタート・ストップのボタンに','ダイスのボタンを各エリアへ。押した人の向きで結果が出ます']],['2.4',['ダイヤルの目盛りや数字を押すと、そこが真ん中に来ます','ダイヤルの重さを3段階で選べます','ダイスを6個まで同時に振れます','時間の一時停止と、試合終了ボタン','時間を1/100秒まで出せます','数字の書体を8種類から選べます','カウンターがダイヤルの下に並ぶ形に変更']],['2.3',['ダイヤルの数字を、今のライフと同じ数字に変更','経過時間を真ん中に配置','+と−を大きくし、位置を固定','1人用も、カウンターをボタンから追加する形に','カウンターのアイコンと数字を大きく','数字の上下タップ、「開始から」の表示、履歴ボタンをなくしました(履歴はメニューの中)']],['2.2',['ダイヤルに数字を追加(開始ライフが0、右が+、10ごと)','数字の右に+、左に−のボタン。上下のタップもそのまま使えます','カウンターをなぞって並べ替え','カウンターを1つ選ぶと、自動で元の画面に戻ります','カウンターにも動きと色の広がり','ダイスはでたらめな数字が高速で入れ替わります。枠は動きません','パーツごと・カウンターごとに、並んだ色から選べます']],['2.1',['スライダーを、どこまでも回せるダイヤルに変更','エリアを回すボタン(押すと時計回り、なぞると自由に回転)','追加したカウンターがダイヤルの上に並びます','数字の上半分で増え、下半分で減ります','増えると緑、減ると赤が広がります','描画を最大120fpsに','傾き検知・プレイヤー名・「戻す」ボタンをなくしました']],['2.0',['1人用と3人対戦を追加(最大4人)','スライダーと±5ボタン','経過時間の表示(押すと上下が逆になります)','ふわっと出るダイス。タップで消えます','カウンターを12種類に増やし、アイコンを付けました','縦向き・横向きの切り替え','パーツごとの配色と、アニメーションのオン・オフ','グラフとターンの表示はなくしました']],['1.0',['2人対戦と4人の統率者戦','履歴と「戻す」、続きから再開']]];
 const KEY='mtg-life',ERR='mtg-life-err';
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -249,13 +261,13 @@ function adjust(c,a=S.adj){
 const fixName=t=>[...String(t).normalize('NFC').replace(/[<>&"'`\\]/g,'').trim()].slice(0,10).join('');
 const isOwn=k=>k in S.own;
 const fresh=life=>({life,dmg:[0,0,0,0],c:Object.fromEntries(Object.keys(NUMS).map(k=>[k,0])),f:{mon:false,ini:false,bls:false},a:[]});
-const DEF=()=>({v:3,n:2,start:20,el:0,run:null,over:false,down:false,min:50,low:5,own:{},oic:{},oid:0,pc:[],bt:1,bs:1,adj:{l:0,s:0},first:-1,ps:[fresh(20),fresh(20)],dir:[],hist:[],ori:'port',die:'20',faces:20,cnt:1,wt:1,font:'std',col:fixPal(PRE.計器),pals:{},show:Object.fromEntries([...Object.keys(NUMS),...Object.keys(FLAG),'cmd'].map(k=>[k,true])),opt:{anim:true,dots:true,slider:true,vib:true,wake:true,cs:false,low:true,psn:true,cdm:true},seen:''});
+const DEF=()=>({v:3,n:2,start:20,el:0,run:null,over:false,down:false,min:50,low:5,ws:{l:3,p:4,c:5},own:{},oic:{},oid:0,pc:[],bt:1,bs:1,adj:{l:0,s:0},first:-1,ps:[fresh(20),fresh(20)],dir:[],hist:[],ori:'port',die:'20',faces:20,cnt:1,wt:1,font:'std',col:fixPal(PRE.計器),pals:{},show:Object.fromEntries([...Object.keys(NUMS),...Object.keys(FLAG),'cmd'].map(k=>[k,true])),opt:{anim:true,dots:true,slider:true,vib:true,wake:true,cs:false,low:true,psn:true,cdm:true},seen:''});
 const int=(v,d)=>Number.isFinite(v)?Math.trunc(v):d;
 const isDmg=(k,i,n)=>/^dmg[0-3]$/.test(k)&&+k[3]!==i&&(n===1||+k[3]<n);
 // 保存データは項目ごとに確かめる。前のバージョンのデータも引き継ぐ
 function clean(d){
   const s=DEF();if(!d||typeof d!=='object')return s;
-  s.n=[1,2,3,4].includes(d.n)?d.n:2;s.start=Math.min(999,Math.max(1,int(d.start,20)));s.first=Math.min(s.n-1,Math.max(-1,int(d.first,-1)));{const now=Date.now(),m=Math.min(now,int(d.run,int(d.t0,now)));s.el=Math.max(0,int(d.el,0));s.over=d.over===true;s.run=s.over||d.run===null?null:m;s.down=d.down===true;s.min=Math.min(999,Math.max(1,int(d.min,50)));s.low=Math.min(99,Math.max(1,int(d.low,5)));for(const k in s.adj)s.adj[k]=Math.min(100,Math.max(-100,int(d.adj?.[k],0)));for(const[k,t]of Object.entries(d.own||{}))if(/^u\d+$/.test(k)&&fixName(t)&&Object.keys(s.own).length<6)s.own[k]=fixName(t);for(const k in s.own)if(d.oic?.[k] in OIC)s.oic[k]=d.oic[k];for(const k of['bt','bs'])if([0,1,2].includes(d[k]))s[k]=d[k];if(Array.isArray(d.pc))s.pc=d.pc.slice(0,4).map(q=>q&&PCK.every(k=>k==='duo'?!q[k]||HEX.test(q[k]):HEX.test(q[k]))?Object.fromEntries(PCK.map(k=>[k,q[k]||''])):null);s.oid=Math.max(0,int(d.oid,0),...Object.keys(s.own).map(k=>+k.slice(1)))}
+  s.n=[1,2,3,4].includes(d.n)?d.n:2;s.start=Math.min(999,Math.max(1,int(d.start,20)));s.first=Math.min(s.n-1,Math.max(-1,int(d.first,-1)));{const now=Date.now(),m=Math.min(now,int(d.run,int(d.t0,now)));s.el=Math.max(0,int(d.el,0));s.over=d.over===true;s.run=s.over||d.run===null?null:m;s.down=d.down===true;s.min=Math.min(999,Math.max(1,int(d.min,50)));s.low=Math.min(99,Math.max(1,int(d.low,5)));for(const k in s.ws)if([2,3,4,5].includes(d.ws?.[k]))s.ws[k]=d.ws[k];for(const k in s.adj)s.adj[k]=Math.min(100,Math.max(-100,int(d.adj?.[k],0)));for(const[k,t]of Object.entries(d.own||{}))if(/^u\d+$/.test(k)&&fixName(t)&&Object.keys(s.own).length<6)s.own[k]=fixName(t);for(const k in s.own)if(d.oic?.[k] in OIC)s.oic[k]=d.oic[k];for(const k of['bt','bs'])if([0,1,2].includes(d[k]))s[k]=d[k];if(Array.isArray(d.pc))s.pc=d.pc.slice(0,4).map(q=>q&&PCK.every(k=>k==='duo'?!q[k]||HEX.test(q[k]):HEX.test(q[k]))?Object.fromEntries(PCK.map(k=>[k,q[k]||''])):null);s.oid=Math.max(0,int(d.oid,0),...Object.keys(s.own).map(k=>+k.slice(1)))}
   s.ps=Array.from({length:s.n},(_,i)=>{const p=d.ps?.[i]||{},f=fresh(s.start);f.life=int(p.life,f.life);f.dmg=f.dmg.map((_,k)=>Math.max(0,int(p.dmg?.[k],0)));for(const k of[...Object.keys(f.c),...Object.keys(s.own)])f.c[k]=Math.max(0,int(p.c?.[k]??p[k],0));for(const k in f.f)f.f[k]=p.f?.[k]===true;
     f.a=Array.isArray(p.a)?[...new Set(p.a)].filter(k=>k in NUMS||k in s.own||k in FLAG||isDmg(k,i,s.n)).slice(0,15):[...Object.keys(NUMS).filter(k=>f.c[k]),...f.dmg.map((v,k)=>v&&isDmg('dmg'+k,i,s.n)?'dmg'+k:'').filter(Boolean)].slice(0,6);return f});
   if(d.v===3&&Array.isArray(d.hist))s.hist=d.hist.filter(h=>h&&Array.isArray(h.prev?.ps)&&h.prev.ps.every(p=>Array.isArray(p?.a))).slice(0,100);
@@ -303,7 +315,7 @@ function colors(){
   for(const[k,v]of Object.entries({bg:c.bg,acc:c.acc,btn:c.btn,bi:see(c.num,c.btn,4.5),ai0:best(c.acc),face0:dc,fg0:see(c.num,dc,3)}))r.style.setProperty('--'+k,v);
   {const[h,q]=toHsl(c.p0),a=Math.min(.42,q);for(const[k,l]of[['panel',.085],['hov',.135],['bord',.25]])r.style.setProperty('--'+k,toHex(h,a*(k==='bord'?.8:1),l))}
   const m=$('meta[name=theme-color]');if(m)m.content=c.bg;
-  r.style.setProperty('--bt',['2s','1.4s','.95s'][S.bt]);r.style.setProperty('--bs',[.76,.62,.5][S.bs]);
+  r.style.setProperty('--bt',['2s','1.4s','.95s'][S.bt]);r.style.setProperty('--bs',[.78,.62,.46][S.bs]);r.style.setProperty('--pw',[.55,.85,1][S.bs]);
   $$('[data-c]').forEach(e=>{const c=palOf(+e.dataset.c),b=c['p'+e.dataset.c],fg=see2(c.num,[b,c.duo],3),ac=see(c.acc,b,1.8),sb=see2(c.txt,[b,c.duo],c.duo?3.4:4.5),ln=c.line||`color-mix(in srgb,${fg} 20%,${b})`,ab=c.ab||b;for(const[k,v]of Object.entries({face:b,duo:c.duo||'transparent',vc:con('#9B5CFF',b)>=1.7?'#9B5CFF':con('#C9A2FF',b)>=1.7?'#C9A2FF':'#5B21B6',fg,sb,ac,ai:best(ac),uc:see(c.up,b,1.8),dc:see(c.dn,b,1.8),dci:best(see(c.dn,b,1.8)),pg:con('#2ED573',b)>=1.7?'#2ED573':'#0B7A3B',line:ln,dt:c.dot||ln,sgc:see(c.sg||sb,b,1.8),ab,abf:see(c.num,ab,3)}))e.style.setProperty('--'+k,v)});
   $$('.s').forEach(tint);
   D.forEach((d,i)=>{if(!d)return;const c=palOf(i),b=c['p'+i];d.tk=see(c.tick,b,1.8);d.ac=see(c.acc,b,1.8);d.lb=see2(c.lab||c.txt,[b,c.duo],3);dial(d)});
@@ -315,11 +327,15 @@ function tint(e){
   const f=best(b);if(k in FLAG)return set({fb:b,ff:f});set({face:b,fg:f,sb:f,line:`color-mix(in srgb,${f} 22%,${b})`,wc:see(S.col.dn,b,2.5)});
 }
 const pm=(i,k)=>`<button class="mi" data-i="${i}" data-k="${k}" data-d="-1" aria-label="${label(k)}を1減らす">${ln('minus')}</button><button class="pl" data-i="${i}" data-k="${k}" data-d="1" aria-label="${label(k)}を1増やす">${ln('plus')}</button>`;
-const FACE='<div class="face"><div class="under"><div class="wv"></div><div class="wv"></div></div><div class="hole"></div><div class="duo"></div><div class="low"><i></i></div><div class="low g"><i></i></div><div class="low v"><i></i></div><div class="wv soft"></div></div>';
+// 警告色の出方。2=枠 3=点 4=満ちる 5=輪
+const WS={2:'枠',3:'点',4:'満ちる',5:'輪'},WK={l:'',p:' g',c:' v'};
+const WAVE='<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5'+[0,1,2,3,4,5,6,7].map(i=>`q12.5 ${i%2?5:-5} 25 0`).join('')+'V10H0Z"/></svg>';
+const lowHTML=(k,w,c='')=>`<div class="low${WK[k]} w${w}${c}">${w===4?`<div class="lqw"><div class="lq">${WAVE}${WAVE}<em></em></div></div>`:w===2?'<u></u><i></i>':'<i></i><i></i><i></i>'+(w===5?'<u></u>':'')}</div>`;
+const FACE=()=>'<div class="face"><div class="under"><div class="wv"></div><div class="wv"></div></div><div class="hole"></div><div class="duo"></div>'+lowHTML('p',S.ws.p)+lowHTML('l',S.ws.l)+lowHTML('c',S.ws.c)+'<div class="wv soft"></div></div>';
 function build(){
   const app=$('#app');app.className=(land?'land':'port')+' n'+S.n;picking.clear();
-  app.innerHTML=S.ps.map((p,i)=>`<section class="p" data-p="${i}" data-c="${i}" style="grid-area:${SEAT[land?'land':'port'][S.n][i][0]}" aria-label="${who(i)}"><div class="beam"></div>${S.n===1?'':FACE}<div class="in">
-  <div class="mn"><div class="box">${S.n===1?FACE:''}<div class="nw"><div class="num"><b><span></span></b></div><button class="mid" data-z="${i}" aria-label="ライフ。すばやく2回押すと初期ライフに戻ります"></button><button class="sg mi" data-i="${i}" data-k="life" data-d="-1" aria-label="ライフを1減らす">${ln('minus')}</button><button class="sg pl" data-i="${i}" data-k="life" data-d="1" aria-label="ライフを1増やす">${ln('plus')}</button></div>
+  app.innerHTML=S.ps.map((p,i)=>`<section class="p" data-p="${i}" data-c="${i}" style="grid-area:${SEAT[land?'land':'port'][S.n][i][0]}" aria-label="${who(i)}"><div class="beam"></div>${S.n===1?'':FACE()}<div class="in">
+  <div class="mn"><div class="box">${S.n===1?FACE():''}<div class="nw"><div class="num"><b><span></span></b></div><button class="mid" data-z="${i}" aria-label="ライフ。すばやく2回押すと初期ライフに戻ります"></button><button class="sg mi" data-i="${i}" data-k="life" data-d="-1" aria-label="ライフを1減らす">${ln('minus')}</button><button class="sg pl" data-i="${i}" data-k="life" data-d="1" aria-label="ライフを1増やす">${ln('plus')}</button></div>
   <button class="tb ro" data-ro="${i}" aria-label="向きを変える。押すと時計回り、なぞると自由に回せます">${ln('turn')}</button><div class="tm" role="timer" aria-label="経過時間"><span class="tt"></span><small></small></div><div class="nr"><span class="note"></span><em></em></div><span class="delta" aria-live="polite"></span>
   <button class="tb di b" data-a="dice" data-i="${i}" aria-label="ダイスを振る">${gi('die')}</button>
   <button class="tb cb b" data-a="pick" data-i="${i}" aria-label="カウンターを追加">${ln('grid')}</button>
@@ -348,7 +364,7 @@ function align(d){for(const[k,v]of turns)turns.delete(k);S.ps.forEach((_,i)=>{co
 const inn=i=>$(`[data-p="${i}"] .in`);
 function turn(i,deg,near=Math.round(deg/90)*90){
   const el=$(`[data-p="${i}"]`),e=$('.in',el),W=el.clientWidth,H=el.clientHeight,odd=near/90%2!==0,w=odd?H:W,h=odd?W:H,t=deg*Math.PI/180,c=Math.abs(Math.cos(t)),s=Math.abs(Math.sin(t)),f=W&&H?Math.min(1,W/(w*c+h*s)+1e-4,H/(w*s+h*c)+1e-4):1;
-  const flip=el.classList.contains('side')!==odd;el.classList.toggle('side',odd);if(flip&&S.n===1)place(i);e.style.setProperty('--r',near+'deg');e.style.transform=`translate(-50%,-50%) rotate(${deg}deg) scale(${deg===near?1:f})`;
+  const flip=el.classList.contains('side')!==odd;el.classList.toggle('side',odd);if(flip&&S.n===1)place(i);e.style.setProperty('--r',near+'deg');el.style.setProperty('--fr',near+'deg');e.style.transform=`translate(-50%,-50%) rotate(${deg}deg) scale(${deg===near?1:f})`;
 }
 function settle(i,from,to){
   const e=inn(i);e.classList.remove('mv');turn(i,from,to);S.dir[i]=to;navDir();save();
@@ -361,7 +377,7 @@ function place(i){
   if(S.n===1){
     const wide=w>h,B=wide?Math.round(w/2)-4:Math.round(Math.min(w,h*.52)),room=(wide?h:h-B-8)-5*Math.max(0,rows-1);sh=Math.floor(Math.min(94,room/Math.max(1,rows)));
     Object.assign(bx,wide?{right:w-B+'px',bottom:'0px'}:{right:'0px',bottom:h-B+'px'});Object.assign(st,wide?{left:B+8+'px',right:'0px',top:'0px',bottom:'auto'}:{left:'0px',right:'0px',top:B+8+'px',bottom:'auto'});
-  }else{const g=h<176?3:h<230?4:5;sh=h<176?27:h<230?31:Math.round(Math.max(42,Math.min(58,h*.42/Math.max(1,rows)-5)));I.style.setProperty('--cb',rows*(sh+g)+'px')}
+  }else{const g=h<176?3:h<230?4:5;sh=h<176?27:h<230?31:Math.round(Math.max(42,Math.min(58,h*.42/Math.max(1,rows)-5)));I.style.setProperty('--cb',rows*(sh+g)+'px');I.parentElement.style.setProperty('--cb2',rows?rows*(sh+g)+4+'px':'0px')}
   I.style.setProperty('--sh',sh+'px');return sh;
 }
 
@@ -372,8 +388,11 @@ function num(i){ // 数字まわりだけの軽い描き直し
   const p=S.ps[i],el=$(`[data-p="${i}"]`),v=p.life,n=$('.num',el),l=lost(p),nt=$('.note',el);
   n.className='num d'+String(v).length+(v===6||v===9?' m':'');$('b span',n).textContent=String(v).replace('-','−');
   nt.classList.toggle('ng',!!l);if(l)nt.innerHTML='敗北<span class="why"> '+l+'</span>';else nt.textContent=S.first===i&&S.n>1?'先攻':'';
-  {const t=p.c.poison,m=Math.max(...foes(i).map(k=>p.dmg[k]),0),[a,b,x]=$$('.low',el),set=(e,on,lv,alive)=>{e.style.opacity=on?lv:0;e.classList.toggle('on',on&&alive)}; // 負けたら鼓動は止まり、色だけ残る
-    set(a,S.opt.low&&v<=S.low,.78+.22*Math.min(1,(S.low-Math.max(0,v))/S.low),v>0);set(b,S.opt.psn&&t>=8,Math.min(1,.8+(t-8)*.1),t<10);set(x,S.opt.cdm&&m>=18,Math.min(1,.8+(m-18)*.07),m<21)}
+  {const t=p.c.poison,m=Math.max(...foes(i).map(k=>p.dmg[k]),0),c1=x=>Math.max(0,Math.min(1,x)),dg=(S.low-Math.max(0,v))/S.low;
+    // 「満ちる」は量を見せるので、毒と統率者ダメージは1から水位が付く。ほかの出方は、危なくなってから
+    const set=(sel,w,opt,on,lv,alive,has,h)=>{const e=$(sel,el),q=w===4;if(!e)return;const a=opt&&(q?has:on);e.style.opacity=a?1:0;e.style.setProperty('--lv',c1(lv));e.classList.toggle('on',a&&alive&&!q);
+      if(q){h=has&&opt?c1(h):0;const was=+(e.dataset.h||0);if(was!==h||!e.dataset.h){e.dataset.h=h;e.style.setProperty('--h',h);if(was!==h&&!still())$$('svg',e).forEach((y,j)=>y.animate([{transform:`translateX(${j?-50:0}%) scaleY(${h>was?2.6:1.9})`},{transform:`translateX(${j?0:-50}%) scaleY(1)`}],{duration:2600+j*500,easing:'cubic-bezier(.15,.6,.25,1)'}))}}};
+    set('.low:not(.g):not(.v)',S.ws.l,S.opt.low,v<=S.low,dg*1.2,v>0,v<=S.low,v<=0?1:.22+.66*dg);set('.low.g',S.ws.p,S.opt.psn,t>=8,t-8,t<10,t>0,t/10);set('.low.v',S.ws.c,S.opt.cdm,m>=18,(m-18)/2,m<21,m>0,m/21)}
   $('.rul',el).setAttribute('aria-valuenow',v);
 }
 function draw(){
@@ -606,6 +625,7 @@ function open(k){if(k==='color')ui.part='';const was=$('#stage').classList.conta
 function close(){$('#stage').classList.remove('open');$('#app').inert=false;if(S.seen!==VER){S.seen=VER;save()}back?.focus?.({preventScroll:true})}
 const head=t=>`<div class="head"><h2 id="ttl">${t}</h2><button data-x="close" aria-label="閉じる">${ln('x')}</button></div>`;
 const sw=(k,t,s='',off)=>`<button class="sw" role="switch" data-opt="${k}" aria-checked="${S.opt[k]&&!off}"${off?' disabled':''}><span>${t}${s?`<small>${s}</small>`:''}</span><i></i></button>`;
+const wsg=k=>`<div class="wsg" role="group" aria-label="出方">${Object.entries(WS).map(([w,t])=>`<button data-ws="${k}${w}" aria-pressed="${S.ws[k]===+w}"><span class="wx">${lowHTML(k,+w,+w===4?'':' on')}</span>${t}</button>`).join('')}</div>`;
 const seg=(key,a,cur)=>`<div class="g">${a.map(([v,t])=>`<button class="o" data-${key}="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
 const sgn=v=>v>0?'+'+v:v<0?'−'+-v:'0';
 function ranges(){const p=adjust(S.col,{l:0,s:S.adj.s}).p0,[h]=toHsl(S.col.p0),q=toHsl(p)[1];$$('[data-adj]').forEach(e=>e.style.setProperty('--rt',e.dataset.adj==='l'?`linear-gradient(90deg,${toHex(h,q,.02)},${toHex(h,q,.4)},${toHex(h,q*.6,.9)})`:`linear-gradient(90deg,#777,${toHex(h,toHsl(S.col.p0)[1]?1:0,.5)})`))}
@@ -621,8 +641,8 @@ function sheet(){
     <h3>画面の向き</h3>${seg('ori',[['port','縦'],['land','横']],S.ori)}<button class="o" style="width:100%;margin-top:8px" data-x="dirs">エリアの向きを最初に戻す</button>
     <h3>記録</h3><button class="o" style="width:100%" data-x="hist">履歴と取り消し</button>
     <h3>見た目</h3><button class="o go" style="margin:0" data-x="color">アプリの色を変える</button><h3>数字の書体</h3><div class="fo">${Object.entries(FONT).map(([x,t])=>`<button class="o" data-font="${x}" aria-pressed="${S.font===x}"><em style="font-family:N-${x}">20</em><small>${t}</small></button>`).join('')}</div>${sw('anim','アニメーション')}${sw('dots','点の背景')}${sw('slider','ダイヤル')}
-    <h3>危ないときの色</h3>${sw('low','ライフが減ったらエリアを赤くする')}${S.opt.low?`<div class="stp"><button class="o" data-lw="-1" aria-label="1減らす">${ln('minus')}</button><input class="f" id="lwv" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="赤くなり始めるライフ" value="${S.low}"><button class="o" data-lw="1" aria-label="1増やす">${ln('plus')}</button></div><p class="hint">ライフがこの値以下になると赤く鼓動します。</p>`:''}${sw('psn','毒が8以上でエリアを緑にする')}${sw('cdm','統率者ダメージが18以上でエリアを紫にする')}
-    <h3>鼓動の速さ</h3>${seg('bt',[[0,'ゆっくり'],[1,'普通'],[2,'速い']],S.bt)}<h3>鼓動の強さ</h3>${seg('bs',[[0,'弱い'],[1,'普通'],[2,'強い']],S.bs)}<div class="bp"><div class="low on"><i></i></div><span>見本</span></div>
+    <h3>危ないときの色</h3>${sw('low','ライフ(赤)')}${S.opt.low?`<div class="stp"><button class="o" data-lw="-1" aria-label="1減らす">${ln('minus')}</button><input class="f" id="lwv" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="赤くなり始めるライフ" value="${S.low}"><button class="o" data-lw="1" aria-label="1増やす">${ln('plus')}</button></div><p class="hint">ライフがこの値以下になると出ます。</p>`+wsg('l'):''}${sw('psn','毒(緑)',S.ws.p===4?'毒が1つでも付くと、数に合わせて水位が変わります':'毒が8以上になると出ます')}${S.opt.psn?wsg('p'):''}${sw('cdm','統率者ダメージ(紫)',S.ws.c===4?'1点でも受けると、数に合わせて水位が変わります':'同じ相手から18以上受けると出ます')}${S.opt.cdm?wsg('c'):''}
+    <h3>鼓動の速さ</h3>${seg('bt',[[0,'ゆっくり'],[1,'普通'],[2,'速い']],S.bt)}<h3>鼓動の強さ</h3>${seg('bs',[[0,'弱い'],[1,'普通'],[2,'強い']],S.bs)}<p class="hint">「満ちる」は拍動しないので、速さと強さは変わりません。</p>
     <h3>ダイヤルの重さ</h3>${seg('wt',[[0,'軽い'],[1,'普通'],[2,'重い']],S.wt)}
     <h3>使うカウンター</h3><div class="cs">${[...Object.entries(NUMS),['cmd','統率者ダメージ'],...Object.entries(FLAG)].map(([x,t])=>`<button data-show="${x}" aria-pressed="${S.show[x]}">${gi(x)}${t}</button>`).join('')}</div>
     <button class="o" style="width:100%;margin-top:8px" data-x="own">自分のカウンターを作る・直す</button>
@@ -674,6 +694,7 @@ $('#sheet').addEventListener('click',e=>{
   else if(o.n||o.life){if(o.n){pend.n=+o.n;pend.start=pend.n>2?40:pend.start===40&&S.start!==40?20:pend.start}else pend.start=S.start=+o.life;save();$('#stv').value=pend.start;$$('#sheet [data-n]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===pend.n));$$('#sheet [data-life]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.life===pend.start))}
   else if(o.down){S.down=o.down==='1';phase=null;clockUI();save();redo()}
   else if(o.min||o.ms)setMin(o.min?+o.min:S.min+ +o.ms);
+  else if(o.ws){S.ws[o.ws[0]]=+o.ws[1];build();save();redo()}
   else if(o.bt){S.bt=+o.bt;colors();save();redo()}
   else if(o.bs){S.bs=+o.bs;colors();save();redo()}
   else if(o.cw){ui.cw=+o.cw;redo()}
@@ -693,7 +714,7 @@ $('#sheet').addEventListener('click',e=>{
   else if(o.cn){S.cnt=+o.cn;save();redo()}
   else if(o.faces){S.faces=+o.faces;save();redo()}
   else if(o.show){S.show[o.show]=!S.show[o.show];b.setAttribute('aria-pressed',S.show[o.show]);build();save()}
-  else if(o.opt){S.opt[o.opt]=!S.opt[o.opt];b.setAttribute('aria-checked',S.opt[o.opt]);colors();draw();if(o.opt==='cs')clockUI();if(o.opt==='low')redo();save();if(o.opt==='wake')S.opt.wake?wake():lock?.release()}
+  else if(o.opt){S.opt[o.opt]=!S.opt[o.opt];b.setAttribute('aria-checked',S.opt[o.opt]);colors();draw();if(o.opt==='cs')clockUI();if(['low','psn','cdm'].includes(o.opt))redo();save();if(o.opt==='wake')S.opt.wake?wake():lock?.release()}
   else if(o.part){ui.part=o.part;redo()}
   else if(o.sw!=null){S.col[ui.part]=o.sw;if(/^p\d$/.test(ui.part))S.pc[+ui.part[1]]=null;colors();save();redo()}
   else if(o.pal){{const c=fixPal((o.own?S.pals:PRE)[o.pal]);if(ui.cw>=0)S.pc[ui.cw]=pcOf(c,ui.cw);else{S.col=c;S.pc=[];S.adj={l:0,s:0}}}colors();save();redo()}
