@@ -41,7 +41,10 @@ svg{display:block}.ln{fill:none;stroke:currentColor;stroke-width:1.75;stroke-lin
 @keyframes spin{0%{opacity:1}95%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
 .face{position:absolute;inset:1.5px;border-radius:24.5px;overflow:hidden;background:var(--face)}
 /* ライフが5以下:ふちから色がにじむ */
-.low{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--dc) 22%,transparent) 20%,color-mix(in srgb,var(--dc) 78%,transparent) 100%)}
+.low{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.4s ease}.low i{--k:var(--dc);position:absolute;inset:0;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--k) 16%,transparent) 22%,color-mix(in srgb,var(--k) 82%,transparent) 100%)}.low.g i{--k:var(--pg)}
+/* 鼓動:ドクン、ドクンと2回打って休む */
+.low.on i{animation:beat 1.35s ease-in-out infinite;will-change:transform,opacity}.low.g.on i{animation-delay:-.68s}
+@keyframes beat{0%,72%,100%{opacity:.42;transform:scale(1.3)}12%{opacity:1;transform:scale(1)}26%{opacity:.58;transform:scale(1.18)}38%{opacity:.92;transform:scale(1.03)}}
 /* 波紋:色の輪を下で広げ、点の形に穴を開けた面を上に重ねる(拡大と透明度だけなので軽い) */
 .wv{position:absolute;left:50%;top:50%;width:180cqmax;height:180cqmax;margin:-90cqmax 0 0 -90cqmax;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(circle closest-side,transparent 30%,var(--w) 72%,var(--w) 82%,transparent)}
 .under{position:absolute;inset:0;background:var(--dt);overflow:hidden}.hole{position:absolute;inset:0;background:radial-gradient(circle,transparent 1.1px,var(--face) 1.7px) 0 0/13px 13px}
@@ -79,12 +82,13 @@ svg{display:block}.ln{fill:none;stroke:currentColor;stroke-width:1.75;stroke-lin
 .s.fl{background:var(--fb,var(--ac));border-color:transparent;color:var(--ff,var(--ai))}.s.fl{cursor:pointer}.s.fl .q{transition:opacity .2s}.s.fl:not(.on){background:var(--face);border:1px dashed var(--line);color:var(--sb)}.s.fl:not(.on) .q{opacity:.62}.s.warn b{color:var(--wc,var(--dc))}
 .s button{position:absolute;top:0;bottom:0;width:min(27%,84px);display:grid;place-items:center;color:var(--sb);touch-action:none;outline-offset:-4px!important}.s .mi{left:0}.s .pl{right:0}.s button svg{width:min(30px,52cqh,19cqw);height:min(30px,52cqh,19cqw);stroke-width:2.3}
 @container (min-height:66px){.q{flex-direction:column;gap:.08em;font-size:min(47cqh,40cqw)}.q .ic,.q .map{width:.86em;height:.86em}.fl .q{gap:.2em}.fl .q small{font-size:min(15px,11cqw)}}
+.nm{position:absolute;left:6px;right:6px;top:4px;text-align:center;font:700 10.5px/13px var(--jp);color:var(--sb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}.s.nmd .q{top:14px;font-size:min(58cqh,27cqw)}.bdg{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:.42em;border:1.5px solid currentColor;font:700 .62em/1 var(--jp);flex:none}.pg .bdg{font-size:14px}.pg .mk{border-style:dashed}
 .tw{position:absolute;left:50%;top:50%;width:230%;aspect-ratio:1;border-radius:50%;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle closest-side,transparent 10%,var(--w) 70%,transparent)}
 .lift{z-index:5;box-shadow:0 14px 30px rgba(0,0,0,.6);border-color:var(--acc)!important;transition:none!important;cursor:grabbing}
 .map{fill:currentColor;flex:none;transform:rotate(calc(-1*var(--r,0deg)))}.map rect{opacity:.25}.map .me{opacity:1}
 .pick{position:absolute;inset:8px;display:flex;gap:6px;background:var(--face);border-radius:18px;animation:pk .28s var(--spring)}
 @keyframes pk{from{opacity:0;transform:scale(.94)}}
-.pg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));grid-auto-rows:minmax(0,1fr);gap:5px}
+.pg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));grid-auto-rows:minmax(40px,1fr);gap:5px;overflow-y:auto;overscroll-behavior:contain}
 .pg button{border-radius:13px;border:1px solid var(--line);background:var(--face);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
 .pg .map{width:22px;height:22px}
 .pg small{font-size:10px;line-height:13px;font-weight:500;color:var(--sb);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -142,9 +146,12 @@ textarea.f{height:84px;padding:10px 14px;resize:none;font-size:16px}
 .none{margin:0;padding:28px 0;text-align:center;color:var(--sub)}
 ul{margin:0 0 14px;padding-left:1.3em;line-height:1.8}
 .cred,.err{margin:12px 0 0;font-size:12px;color:var(--sub);overflow-wrap:anywhere}.cred a{color:var(--ink)}
-.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pal{position:relative;min-height:74px;border-radius:15px;border:1px solid var(--bord);background:var(--hov);font-size:12px;font-weight:700;overflow:hidden;display:flex;flex-direction:column}
+.mn4{grid-template-columns:repeat(4,minmax(0,1fr))!important}.mn4 .pal{min-height:62px}.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pal{position:relative;min-height:74px;border-radius:15px;border:1px solid var(--bord);background:var(--hov);font-size:12px;font-weight:700;overflow:hidden;display:flex;flex-direction:column}
 .pal>i{height:34px;display:flex}.pal>i u{flex:1}.pal span{margin:auto;padding:0 4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pal[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
 .pw{position:relative;display:grid}.pw .del{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:start end;padding:5px}.del svg{width:20px;height:20px;padding:3px;border-radius:50%;background:#000;color:#fff}
+.rg{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;min-height:48px;font-size:14px;font-weight:700}.rg output{text-align:right;font:600 18px/1 var(--num)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--rt,#555);border:1px solid var(--bord)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#F2F2F2;border:3px solid #0A0A0A;box-shadow:0 0 0 1.5px #F2F2F2}input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:var(--rt,#555)}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#F2F2F2;border:3px solid #0A0A0A}
+.owr{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-bottom:8px}.owr .o{display:grid;place-items:center;padding:0}.owr svg{width:20px;height:20px}.owr.nw1{grid-template-columns:minmax(0,1fr) 88px}
 .cm #dim{background:transparent}.cm #sheet{max-height:66%}
 .scr{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:-3px}.scr .pw{flex:0 0 96px}
 .pt{display:flex;flex-wrap:wrap;gap:7px}.pt button{min-height:44px;padding:0 12px 0 8px;border-radius:14px;border:1px solid var(--bord);background:var(--hov);display:flex;align-items:center;gap:8px;font-size:13px}.pt button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
@@ -180,8 +187,8 @@ input[type=color]{width:52px;height:36px;padding:0;border:1px solid var(--bord);
 
 <script>
 {
-const VER='2.7';
-const NEWS=[['2.7',['メニューの隣に、全員の向きをそろえるボタンを追加。上でなぞった方向が文字の下側になります','全員が同じ向きのとき、メニューやお知らせもその向きで出ます','制限時間から減っていくカウントダウン。残り5分で枠の色が変わります(メニューの「時間」で切り替え)','左のボタンが 開始→終了→リセット の順に切り替わります。新しい対戦は、開始を押すまで時間が動きません','ライフが5以下になると、エリアの色がじわっと変わります']],['2.6',['時間にも、ボタンと同じ枠を付けました','時間はどの向き・人数でも、エリアの上の端に、ほかのボタンと並んで出ます','全員が同じ向きになると、真ん中のボタンの絵もその向きに回ります']],['2.5',['ライフの数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで自由に決められます','統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります','カウンターをいくつでも選んで、OKでまとめて追加できます','時間を、それぞれのエリアの上の真ん中に表示','画面の真ん中は、時間のスタート・ストップのボタンに','ダイスのボタンを各エリアへ。押した人の向きで結果が出ます']],['2.4',['ダイヤルの目盛りや数字を押すと、そこが真ん中に来ます','ダイヤルの重さを3段階で選べます','ダイスを6個まで同時に振れます','時間の一時停止と、試合終了ボタン','時間を1/100秒まで出せます','数字の書体を8種類から選べます','カウンターがダイヤルの下に並ぶ形に変更']],['2.3',['ダイヤルの数字を、今のライフと同じ数字に変更','経過時間を真ん中に配置','+と−を大きくし、位置を固定','1人用も、カウンターをボタンから追加する形に','カウンターのアイコンと数字を大きく','数字の上下タップ、「開始から」の表示、履歴ボタンをなくしました(履歴はメニューの中)']],['2.2',['ダイヤルに数字を追加(開始ライフが0、右が+、10ごと)','数字の右に+、左に−のボタン。上下のタップもそのまま使えます','カウンターをなぞって並べ替え','カウンターを1つ選ぶと、自動で元の画面に戻ります','カウンターにも動きと色の広がり','ダイスはでたらめな数字が高速で入れ替わります。枠は動きません','パーツごと・カウンターごとに、並んだ色から選べます']],['2.1',['スライダーを、どこまでも回せるダイヤルに変更','エリアを回すボタン(押すと時計回り、なぞると自由に回転)','追加したカウンターがダイヤルの上に並びます','数字の上半分で増え、下半分で減ります','増えると緑、減ると赤が広がります','描画を最大120fpsに','傾き検知・プレイヤー名・「戻す」ボタンをなくしました']],['2.0',['1人用と3人対戦を追加(最大4人)','スライダーと±5ボタン','経過時間の表示(押すと上下が逆になります)','ふわっと出るダイス。タップで消えます','カウンターを12種類に増やし、アイコンを付けました','縦向き・横向きの切り替え','パーツごとの配色と、アニメーションのオン・オフ','グラフとターンの表示はなくしました']],['1.0',['2人対戦と4人の統率者戦','履歴と「戻す」、続きから再開']]];
+const VER='2.8';
+const NEWS=[['2.8',['アプリ全体の色に、マナの色(白・青・黒・赤・緑・無色・多色)を追加。明度と彩度はスライダーで調整できます','名前を自由に付けられるカウンター(6個まで)','毒が8以上で、エリアが緑色に鼓動します。残りライフの赤色も鼓動するようになりました','色が変わり始めるライフの値を決められます','カウントダウンの残り5分と時間切れを、音でも知らせます']],['2.7',['メニューの隣に、全員の向きをそろえるボタンを追加。上でなぞった方向が文字の下側になります','全員が同じ向きのとき、メニューやお知らせもその向きで出ます','制限時間から減っていくカウントダウン。残り5分で枠の色が変わります(メニューの「時間」で切り替え)','左のボタンが 開始→終了→リセット の順に切り替わります。新しい対戦は、開始を押すまで時間が動きません','ライフが5以下になると、エリアの色がじわっと変わります']],['2.6',['時間にも、ボタンと同じ枠を付けました','時間はどの向き・人数でも、エリアの上の端に、ほかのボタンと並んで出ます','全員が同じ向きになると、真ん中のボタンの絵もその向きに回ります']],['2.5',['ライフの数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで自由に決められます','統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります','カウンターをいくつでも選んで、OKでまとめて追加できます','時間を、それぞれのエリアの上の真ん中に表示','画面の真ん中は、時間のスタート・ストップのボタンに','ダイスのボタンを各エリアへ。押した人の向きで結果が出ます']],['2.4',['ダイヤルの目盛りや数字を押すと、そこが真ん中に来ます','ダイヤルの重さを3段階で選べます','ダイスを6個まで同時に振れます','時間の一時停止と、試合終了ボタン','時間を1/100秒まで出せます','数字の書体を8種類から選べます','カウンターがダイヤルの下に並ぶ形に変更']],['2.3',['ダイヤルの数字を、今のライフと同じ数字に変更','経過時間を真ん中に配置','+と−を大きくし、位置を固定','1人用も、カウンターをボタンから追加する形に','カウンターのアイコンと数字を大きく','数字の上下タップ、「開始から」の表示、履歴ボタンをなくしました(履歴はメニューの中)']],['2.2',['ダイヤルに数字を追加(開始ライフが0、右が+、10ごと)','数字の右に+、左に−のボタン。上下のタップもそのまま使えます','カウンターをなぞって並べ替え','カウンターを1つ選ぶと、自動で元の画面に戻ります','カウンターにも動きと色の広がり','ダイスはでたらめな数字が高速で入れ替わります。枠は動きません','パーツごと・カウンターごとに、並んだ色から選べます']],['2.1',['スライダーを、どこまでも回せるダイヤルに変更','エリアを回すボタン(押すと時計回り、なぞると自由に回転)','追加したカウンターがダイヤルの上に並びます','数字の上半分で増え、下半分で減ります','増えると緑、減ると赤が広がります','描画を最大120fpsに','傾き検知・プレイヤー名・「戻す」ボタンをなくしました']],['2.0',['1人用と3人対戦を追加(最大4人)','スライダーと±5ボタン','経過時間の表示(押すと上下が逆になります)','ふわっと出るダイス。タップで消えます','カウンターを12種類に増やし、アイコンを付けました','縦向き・横向きの切り替え','パーツごとの配色と、アニメーションのオン・オフ','グラフとターンの表示はなくしました']],['1.0',['2人対戦と4人の統率者戦','履歴と「戻す」、続きから再開']]];
 const KEY='mtg-life',ERR='mtg-life-err';
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -192,8 +199,8 @@ addEventListener('unhandledrejection',e=>logErr(String(e.reason)));
 
 /* アイコン:game-icons.net(CC BY 3.0) */
 const G=@@ICONS@@;
-const L={undo:'<path d="M9 5 4 10l5 5"/><path d="M4 10h10a5 5 0 0 1 0 10h-3"/>',hist:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',pause:'<path d="M8.500 5.500v13M15.500 5.500v13"/>',play:'<path d="M8 5.500 18.500 12 8 18.500Z"/>',align:'<path d="M12 3.500v17M3.500 12h17M9.500 6 12 3.500 14.500 6M9.500 18l2.500 2.500 2.500-2.500M6 9.500 3.500 12 6 14.500M18 9.500l2.500 2.500-2.500 2.500"/>',flag:'<path d="M6 21V4.500"/><path d="M6 5h12.500l-3 4 3 4H6"/>',turn:'<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L20 9"/><path d="M20 4.200V9h-4.800"/>',grid:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><path d="M13.500 16.750H20M16.750 13.500V20"/>',minus:'<path d="M4 12h16"/>',plus:'<path d="M4 12h16M12 4v16"/>',heart:'<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/>'};
-const ln=k=>`<svg class="ln" viewBox="0 0 24 24" aria-hidden="true">${L[k]}</svg>`,gi=k=>k==='life'?`<svg class="ln ic" style="fill:none" viewBox="0 0 24 24" aria-hidden="true">${L.heart}</svg>`:`<svg class="ic" viewBox="0 0 512 512" aria-hidden="true">${G[k.startsWith('dmg')?'cmd':k]}</svg>`;
+const L={undo:'<path d="M9 5 4 10l5 5"/><path d="M4 10h10a5 5 0 0 1 0 10h-3"/>',hist:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',pause:'<path d="M8.500 5.500v13M15.500 5.500v13"/>',play:'<path d="M8 5.500 18.500 12 8 18.500Z"/>',align:'<path d="M12 3.500v17M3.500 12h17M9.500 6 12 3.500 14.500 6M9.500 18l2.500 2.500 2.500-2.500M6 9.500 3.500 12 6 14.500M18 9.500l2.500 2.500-2.500 2.500"/>',flag:'<path d="M6 21V4.500"/><path d="M6 5h12.500l-3 4 3 4H6"/>',turn:'<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L20 9"/><path d="M20 4.200V9h-4.800"/>',grid:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><path d="M13.500 16.750H20M16.750 13.500V20"/>',minus:'<path d="M4 12h16"/>',plus:'<path d="M4 12h16M12 4v16"/>',pen:'<path d="M4.500 19.500 5.500 15 16 4.500l3.500 3.500L9 18.500Z"/><path d="m13.500 7 3.500 3.500"/>',heart:'<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/>'};
+const ln=k=>`<svg class="ln" viewBox="0 0 24 24" aria-hidden="true">${L[k]}</svg>`,gi=k=>k==='own'?`<svg class="ln ic" style="fill:none" viewBox="0 0 24 24" aria-hidden="true">${L.pen}</svg>`:/^u\d/.test(k)?`<span class="bdg">${[...S.own[k]||'?'][0]}</span>`:k==='life'?`<svg class="ln ic" style="fill:none" viewBox="0 0 24 24" aria-hidden="true">${L.heart}</svg>`:`<svg class="ic" viewBox="0 0 512 512" aria-hidden="true">${G[k.startsWith('dmg')?'cmd':k]}</svg>`;
 
 /* 数えるもの。先頭5つはルールでプレイヤーに置かれるカウンター */
 const NUMS={poison:'毒',energy:'エネルギー',exp:'経験',rad:'RAD',ticket:'チケット',tax:'統率者税',storm:'ストーム',ring:'指輪の誘惑',speed:'速度'};
@@ -201,27 +208,40 @@ const FLAG={mon:'統治者',ini:'イニシアチブ',bls:'都市の承認'};
 const LIMIT={speed:4};
 const FONT=@@FONTNAMES@@;
 const COL={p0:'エリア1',p1:'エリア2',p2:'エリア3',p3:'エリア4',num:'ライフの数字',txt:'小さい文字',tick:'目盛り',acc:'針・目印',bg:'背景',btn:'下のボタン',up:'増えたとき',dn:'減ったとき'};
-const OPT={sg:'＋と−',line:'枠線',dot:'点の模様',lab:'ダイヤルの数字',ab:'エリア内のボタン',dice:'ダイス',...Object.fromEntries([...Object.entries(NUMS),['cmd','統率者ダメージ'],...Object.entries(FLAG)].map(([k,t])=>['k_'+k,t]))}; // 空なら「自動」
+const OPT={sg:'＋と−',line:'枠線',dot:'点の模様',lab:'ダイヤルの数字',ab:'エリア内のボタン',dice:'ダイス',...Object.fromEntries([...Object.entries(NUMS),['cmd','統率者ダメージ'],...Object.entries(FLAG),['own','自分のカウンター']].map(([k,t])=>['k_'+k,t]))}; // 空なら「自動」
 const PART=[['エリア',['p0','p1','p2','p3']],['文字と線',['num','sg','txt','line','dot']],['ダイヤル',['tick','lab','acc']],['ボタンとダイス',['ab','btn','dice']],['全体',['bg','up','dn']],['カウンターの背景',Object.keys(OPT).filter(k=>k.startsWith('k_'))]];
 const SW=[['白','#F2F2F2'],['灰','#8A8A8A'],['濃い灰','#2E2E2E'],['黒','#0E0E0E'],['赤','#D92D3A'],['暗い赤','#6E1620'],['朱','#FF5A36'],['オレンジ','#FF7A1A'],['黄','#FFD23F'],['黄緑','#A6E22E'],['緑','#2ED573'],['深緑','#17603A'],['青緑','#12B5A6'],['水色','#4FC3F7'],['青','#2F6BFF'],['紺','#14306B'],['紫','#8B5CF6'],['深い紫','#3B2170'],['ピンク','#FF5FA2'],['茶','#7A4E2D'],['ベージュ','#E9DCC0'],['金','#C9A24B']];
 const pal=(bg,p,num,txt,tick,acc,btn)=>({bg,p0:p[0],p1:p[1]||p[0],p2:p[2]||p[0],p3:p[3]||p[1]||p[0],num,txt,tick,acc,btn,up:'#2ED573',dn:'#FF4757'});
-const PRE={計器:pal('#050505',['#0E0E0E'],'#F2F2F2','#A9A9A9','#8A8A8A','#FF7A1A','#0E0E0E'),白黒:pal('#0A0A0A',['#F2F2F2','#1C1C1C','#F2F2F2','#1C1C1C'],'#F2F2F2','#A9A9A9','#8A8A8A','#FF7A1A','#161616'),
+const one=(bg,p,num,txt,tick,acc)=>pal(bg,[p],num,txt,tick,acc,p);
+const MANA={白マナ:one('#CFC6AA','#F6F1DF','#2A2518','#655C42','#9A9070','#A87400'),青マナ:one('#041523','#0B2E4A','#EAF6FF','#9CC4DF','#5F93B5','#4FC3F7'),黒マナ:one('#08060A','#1D1623','#EDE6F2','#AC9FB7','#776B82','#B184E6'),赤マナ:one('#1A0605','#47130E','#FFF0EA','#E5AB9B','#B0695A','#FF9A3D'),緑マナ:one('#04130A','#0F3A20','#EFFFF2','#9CCBA8','#629B72','#A6E22E'),無色:one('#1A191C','#3A383D','#F5F3F7','#C2BDC7','#8C8792','#E3D8F0'),多色:one('#140F03','#3D300D','#FFF8E0','#D9C88F','#A18E4E','#FFD23F')};
+const PRE={...MANA,計器:pal('#050505',['#0E0E0E'],'#F2F2F2','#A9A9A9','#8A8A8A','#FF7A1A','#0E0E0E'),白黒:pal('#0A0A0A',['#F2F2F2','#1C1C1C','#F2F2F2','#1C1C1C'],'#F2F2F2','#A9A9A9','#8A8A8A','#FF7A1A','#161616'),
 '5色':pal('#0A0A0A',['#174F8F','#A32A1A','#195C38','#3A3142'],'#FFFFFF','#E4E4E4','#BDBDBD','#FFD23F','#161616'),明るい:pal('#DCDDD8',['#FFFFFF'],'#141414','#555555','#8A8A8A','#D9480F','#FFFFFF'),夜の森:pal('#04100C',['#0A1F18'],'#D9FFF0','#8FBFAE','#5F8F7E','#3DDC97','#0A1F18'),紫:pal('#0B0716',['#19122E'],'#F2ECFF','#B7A8DB','#8374AD','#C08BFF','#19122E')};
 const HEX=/^#[0-9a-f]{6}$/i,okPal=c=>c&&Object.keys(COL).every(k=>k==='up'||k==='dn'||HEX.test(c[k])),fixPal=c=>Object.fromEntries([...Object.keys(COL).map(k=>[k,HEX.test(c[k])?c[k]:PRE.計器[k]]),...Object.keys(OPT).map(k=>[k,HEX.test(c[k])?c[k]:''])]);
 const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
 const con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const best=b=>con('#0A0A0A',b)>con('#F2F2F2',b)?'#0A0A0A':'#F2F2F2',see=(c,b,m)=>con(c,b)>=m?c:best(b); // 読みにくい組み合わせは自動で直す
 
+/* アプリ全体の明度・彩度。元の配色は変えずに、表示するときだけ掛ける。文字は明るさを変えず、読めなくなる組み合わせは see() が直す */
+const toHsl=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;return[d?(M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4)*60:0,d?d/(1-Math.abs(2*l-1)):0,l]};
+const toHex=(h,s,l)=>{const a=s*Math.min(l,1-l);return'#'+[0,8,4].map(n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')}).join('')};
+const TEXT=['num','txt','sg','lab','tick','acc'];
+function adjust(c,a=S.adj){
+  if(!a.l&&!a.s)return c;const o={...c};
+  for(const k in o){if(!o[k]||k==='up'||k==='dn')continue;let[h,s,l]=toHsl(o[k]);s=Math.min(1,s*(a.s<0?1+a.s/100:1+a.s/100*1.6));if(!TEXT.includes(k))l=a.l<0?l*(1+a.l/100*.85):l+(1-l)*a.l/100*.75;o[k]=toHex(h,s,l)}
+  return o;
+}
+const fixName=t=>[...String(t).normalize('NFC').replace(/[<>&"'`\\]/g,'').trim()].slice(0,10).join('');
+const isOwn=k=>k in S.own;
 const fresh=life=>({life,dmg:[0,0,0,0],c:Object.fromEntries(Object.keys(NUMS).map(k=>[k,0])),f:{mon:false,ini:false,bls:false},a:[]});
-const DEF=()=>({v:3,n:2,start:20,el:0,run:null,over:false,down:false,min:50,first:-1,ps:[fresh(20),fresh(20)],dir:[],hist:[],ori:'port',die:'20',faces:20,cnt:1,wt:1,font:'std',col:fixPal(PRE.計器),pals:{},show:Object.fromEntries([...Object.keys(NUMS),...Object.keys(FLAG),'cmd'].map(k=>[k,true])),opt:{anim:true,dots:true,slider:true,vib:true,wake:true,cs:false,low:true},seen:''});
+const DEF=()=>({v:3,n:2,start:20,el:0,run:null,over:false,down:false,min:50,low:5,own:{},oid:0,adj:{l:0,s:0},first:-1,ps:[fresh(20),fresh(20)],dir:[],hist:[],ori:'port',die:'20',faces:20,cnt:1,wt:1,font:'std',col:fixPal(PRE.計器),pals:{},show:Object.fromEntries([...Object.keys(NUMS),...Object.keys(FLAG),'cmd'].map(k=>[k,true])),opt:{anim:true,dots:true,slider:true,vib:true,wake:true,cs:false,low:true,psn:true,snd:true},seen:''});
 const int=(v,d)=>Number.isFinite(v)?Math.trunc(v):d;
 const isDmg=(k,i,n)=>/^dmg[0-3]$/.test(k)&&+k[3]!==i&&(n===1||+k[3]<n);
 // 保存データは項目ごとに確かめる。前のバージョンのデータも引き継ぐ
 function clean(d){
   const s=DEF();if(!d||typeof d!=='object')return s;
-  s.n=[1,2,3,4].includes(d.n)?d.n:2;s.start=Math.min(999,Math.max(1,int(d.start,20)));s.first=Math.min(s.n-1,Math.max(-1,int(d.first,-1)));{const now=Date.now(),m=Math.min(now,int(d.run,int(d.t0,now)));s.el=Math.max(0,int(d.el,0));s.over=d.over===true;s.run=s.over||d.run===null?null:m;s.down=d.down===true;s.min=Math.min(999,Math.max(1,int(d.min,50)))}
-  s.ps=Array.from({length:s.n},(_,i)=>{const p=d.ps?.[i]||{},f=fresh(s.start);f.life=int(p.life,f.life);f.dmg=f.dmg.map((_,k)=>Math.max(0,int(p.dmg?.[k],0)));for(const k in f.c)f.c[k]=Math.max(0,int(p.c?.[k]??p[k],0));for(const k in f.f)f.f[k]=p.f?.[k]===true;
-    f.a=Array.isArray(p.a)?[...new Set(p.a)].filter(k=>k in NUMS||k in FLAG||isDmg(k,i,s.n)).slice(0,15):[...Object.keys(NUMS).filter(k=>f.c[k]),...f.dmg.map((v,k)=>v&&isDmg('dmg'+k,i,s.n)?'dmg'+k:'').filter(Boolean)].slice(0,6);return f});
+  s.n=[1,2,3,4].includes(d.n)?d.n:2;s.start=Math.min(999,Math.max(1,int(d.start,20)));s.first=Math.min(s.n-1,Math.max(-1,int(d.first,-1)));{const now=Date.now(),m=Math.min(now,int(d.run,int(d.t0,now)));s.el=Math.max(0,int(d.el,0));s.over=d.over===true;s.run=s.over||d.run===null?null:m;s.down=d.down===true;s.min=Math.min(999,Math.max(1,int(d.min,50)));s.low=Math.min(99,Math.max(1,int(d.low,5)));for(const k in s.adj)s.adj[k]=Math.min(100,Math.max(-100,int(d.adj?.[k],0)));for(const[k,t]of Object.entries(d.own||{}))if(/^u\d+$/.test(k)&&fixName(t)&&Object.keys(s.own).length<6)s.own[k]=fixName(t);s.oid=Math.max(0,int(d.oid,0),...Object.keys(s.own).map(k=>+k.slice(1)))}
+  s.ps=Array.from({length:s.n},(_,i)=>{const p=d.ps?.[i]||{},f=fresh(s.start);f.life=int(p.life,f.life);f.dmg=f.dmg.map((_,k)=>Math.max(0,int(p.dmg?.[k],0)));for(const k of[...Object.keys(f.c),...Object.keys(s.own)])f.c[k]=Math.max(0,int(p.c?.[k]??p[k],0));for(const k in f.f)f.f[k]=p.f?.[k]===true;
+    f.a=Array.isArray(p.a)?[...new Set(p.a)].filter(k=>k in NUMS||k in s.own||k in FLAG||isDmg(k,i,s.n)).slice(0,15):[...Object.keys(NUMS).filter(k=>f.c[k]),...f.dmg.map((v,k)=>v&&isDmg('dmg'+k,i,s.n)?'dmg'+k:'').filter(Boolean)].slice(0,6);return f});
   if(d.v===3&&Array.isArray(d.hist))s.hist=d.hist.filter(h=>h&&Array.isArray(h.prev?.ps)&&h.prev.ps.every(p=>Array.isArray(p?.a))).slice(0,100);
   for(const g of['opt','show'])for(const k in s[g])if(typeof d[g]?.[k]==='boolean')s[g][k]=d[g][k];
   if(Array.isArray(d.dir))s.dir=d.dir.slice(0,4).map(x=>Number.isFinite(x)?Math.round(x/90)*90%360:null);
@@ -232,8 +252,8 @@ function clean(d){
 let S,land=null,rot=0,fade=[],D=[],picking=new Map(),ui={sheet:'',wake:''};
 const who=i=>'プレイヤー'+(i+1);
 const foes=i=>S.show.cmd?(S.n===1?[1,2,3]:S.ps.map((_,k)=>k).filter(k=>k!==i)):[];
-const label=k=>k==='life'?'ライフ':k.startsWith('dmg')?(S.n===1?'相手'+k[3]:who(+k[3]))+'の統率者':NUMS[k]||FLAG[k];
-const get=(p,k)=>k==='life'?p.life:k.startsWith('dmg')?p.dmg[k[3]]:p.c[k];
+const label=k=>k==='life'?'ライフ':k.startsWith('dmg')?(S.n===1?'相手'+k[3]:who(+k[3]))+'の統率者':NUMS[k]||FLAG[k]||S.own[k]||'削除したカウンター';
+const get=(p,k)=>k==='life'?p.life:k.startsWith('dmg')?p.dmg[k[3]]:p.c[k]||0;
 const lost=p=>p.life<=0?'ライフ0':p.c.poison>=10?'毒10':Math.max(...p.dmg)>=21?'統率者21':'';
 const still=()=>!S.opt.anim||matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ダイヤル中も軽く動くよう、保存は少しまとめて行う
@@ -260,22 +280,24 @@ function layout(){
   if(want!==land||!$('#app').firstChild){if(land!==null&&want!==land)S.dir=[];land=want;build()}else D.forEach(d=>d&&dial(d));
   orient();
 }
+let EC;
 function colors(){
-  const c=S.col,r=document.documentElement;r.classList.toggle('noanim',!S.opt.anim);r.style.setProperty('--num',`N-${S.font},"Arial Narrow",sans-serif`);const dc=c.dice||c.p0;
+  const c=EC=adjust(S.col),r=document.documentElement;r.classList.toggle('noanim',!S.opt.anim);r.style.setProperty('--num',`N-${S.font},"Arial Narrow",sans-serif`);const dc=c.dice||c.p0;
   for(const[k,v]of Object.entries({bg:c.bg,acc:c.acc,btn:c.btn,bi:see(c.num,c.btn,4.5),ai0:best(c.acc),face0:dc,fg0:see(c.num,dc,3)}))r.style.setProperty('--'+k,v);
+  {const[h,q]=toHsl(c.p0),a=Math.min(.42,q);for(const[k,l]of[['panel',.085],['hov',.135],['bord',.25]])r.style.setProperty('--'+k,toHex(h,a*(k==='bord'?.8:1),l))}
   const m=$('meta[name=theme-color]');if(m)m.content=c.bg;
-  $$('[data-c]').forEach(e=>{const b=c['p'+e.dataset.c],fg=see(c.num,b,3),ac=see(c.acc,b,1.8),sb=see(c.txt,b,4.5),ln=c.line||`color-mix(in srgb,${fg} 20%,${b})`,ab=c.ab||b;for(const[k,v]of Object.entries({face:b,fg,sb,ac,ai:best(ac),uc:see(c.up,b,1.8),dc:see(c.dn,b,1.8),dci:best(see(c.dn,b,1.8)),line:ln,dt:c.dot||ln,sgc:see(c.sg||sb,b,1.8),ab,abf:see(c.num,ab,3)}))e.style.setProperty('--'+k,v)});
+  $$('[data-c]').forEach(e=>{const b=c['p'+e.dataset.c],fg=see(c.num,b,3),ac=see(c.acc,b,1.8),sb=see(c.txt,b,4.5),ln=c.line||`color-mix(in srgb,${fg} 20%,${b})`,ab=c.ab||b;for(const[k,v]of Object.entries({face:b,fg,sb,ac,ai:best(ac),uc:see(c.up,b,1.8),dc:see(c.dn,b,1.8),dci:best(see(c.dn,b,1.8)),pg:con('#2ED573',b)>=1.7?'#2ED573':'#0B7A3B',line:ln,dt:c.dot||ln,sgc:see(c.sg||sb,b,1.8),ab,abf:see(c.num,ab,3)}))e.style.setProperty('--'+k,v)});
   $$('.s').forEach(tint);
   D.forEach((d,i)=>{if(!d)return;const b=c['p'+i];d.tk=see(c.tick,b,1.8);d.ac=see(c.acc,b,1.8);d.lb=see(c.lab||c.txt,b,3);dial(d)});
 }
 // カウンターごとの背景色。文字は読める色に自動で合わせる
 function tint(e){
-  const k=e.dataset.s,b=S.col['k_'+(k.startsWith('dmg')?'cmd':k)],st=e.style,set=(o)=>{for(const x in o)o[x]?st.setProperty('--'+x,o[x]):st.removeProperty('--'+x)};
+  const k=e.dataset.s,b=EC['k_'+(k.startsWith('dmg')?'cmd':isOwn(k)?'own':k)],st=e.style,set=(o)=>{for(const x in o)o[x]?st.setProperty('--'+x,o[x]):st.removeProperty('--'+x)};
   if(!b){if(!e.dataset.c)set({face:'',fg:'',sb:'',line:''});return set({fb:'',ff:'',wc:''})}
   const f=best(b);if(k in FLAG)return set({fb:b,ff:f});set({face:b,fg:f,sb:f,line:`color-mix(in srgb,${f} 22%,${b})`,wc:see(S.col.dn,b,2.5)});
 }
 const pm=(i,k)=>`<button class="mi" data-i="${i}" data-k="${k}" data-d="-1" aria-label="${label(k)}を1減らす">${ln('minus')}</button><button class="pl" data-i="${i}" data-k="${k}" data-d="1" aria-label="${label(k)}を1増やす">${ln('plus')}</button>`;
-const FACE='<div class="face"><div class="under"><div class="wv"></div><div class="wv"></div></div><div class="hole"></div><div class="low"></div><div class="wv soft"></div></div>';
+const FACE='<div class="face"><div class="under"><div class="wv"></div><div class="wv"></div></div><div class="hole"></div><div class="low"><i></i></div><div class="low g"><i></i></div><div class="wv soft"></div></div>';
 function build(){
   const app=$('#app');app.className=(land?'land':'port')+' n'+S.n;picking.clear();
   app.innerHTML=S.ps.map((p,i)=>`<section class="p" data-p="${i}" data-c="${i}" style="grid-area:${SEAT[land?'land':'port'][S.n][i][0]}" aria-label="${who(i)}"><div class="beam"></div>${S.n===1?'':FACE}<div class="in">
@@ -326,31 +348,40 @@ function place(i){
 }
 
 /* 描く */
-const small=i=>inn(i).clientHeight<230,items=(p,i)=>[...p.a,...Object.keys(FLAG).filter(k=>p.f[k]&&!p.a.includes(k))].filter(k=>k.startsWith('dmg')?foes(i).includes(+k[3]):S.show[k]);
+const small=i=>inn(i).clientHeight<230,items=(p,i)=>[...p.a,...Object.keys(FLAG).filter(k=>p.f[k]&&!p.a.includes(k))].filter(k=>k.startsWith('dmg')?foes(i).includes(+k[3]):isOwn(k)||S.show[k]);
+const keyOf=a=>a.join()+S.n+land+a.map(k=>S.own[k]||'').join();
 function num(i){ // 数字まわりだけの軽い描き直し
   const p=S.ps[i],el=$(`[data-p="${i}"]`),v=p.life,n=$('.num',el),l=lost(p),nt=$('.note',el);
   n.className='num d'+String(v).length+(v===6||v===9?' m':'');$('b span',n).textContent=String(v).replace('-','−');
   nt.classList.toggle('ng',!!l);if(l)nt.innerHTML='敗北<span class="why"> '+l+'</span>';else nt.textContent=S.first===i&&S.n>1?'先攻':'';
-  $('.low',el).style.opacity=S.opt.low&&v<=5?Math.min(.85,.4+(5-Math.max(0,v))*.09):0;$('.rul',el).setAttribute('aria-valuenow',v);
+  {const t=p.c.poison,[a,b]=$$('.low',el),set=(e,on,lv,alive)=>{e.style.opacity=on?lv:0;e.classList.toggle('on',on&&alive)}; // 負けたら鼓動は止まり、色だけ残る
+    set(a,S.opt.low&&v<=S.low,.72+.23*Math.min(1,(S.low-Math.max(0,v))/S.low),v>0);set(b,S.opt.psn&&t>=8,Math.min(.95,.7+(t-8)*.12),t<10)}
+  $('.rul',el).setAttribute('aria-valuenow',v);
 }
 function draw(){
   S.ps.forEach((p,i)=>{
     const el=$(`[data-p="${i}"]`);if(!el)return;num(i);
     const open=picking.has(i);$('.mn',el).hidden=open;$('.pick',el).hidden=!open;$('.hole',el).style.background=S.opt.dots?'':'var(--face)';$('.rul',el).style.visibility=S.opt.slider?'':'hidden';
     {
-      const a=items(p,i),box=$('.secs',el),key=a.join()+S.n+land,sh=place(i);box.classList.toggle('c3',a.length>2);
+      const a=items(p,i),box=$('.secs',el),sh=place(i),key=keyOf(a)+(box.dataset.sz=(sh>65)+'-'+(sh>41));box.classList.toggle('c3',a.length>2);
       box.style.gridTemplateColumns=`repeat(${Math.max(1,Math.min(3,a.length))},minmax(0,1fr))`;
       if(box.dataset.key!==key){const old=new Map($$('[data-s]',box).map(x=>[x.dataset.s,[x.offsetLeft,x.offsetTop]]));box.dataset.key=key;
-        box.innerHTML=a.map(k=>k in FLAG?`<div class="s fl" data-s="${k}" data-i="${i}" role="switch" tabindex="0" aria-label="${FLAG[k]}"><i class="tw"></i><div class="q">${gi(k)}${a.length<3||sh>65?`<small>${FLAG[k]}</small>`:''}</div></div>`:`<div class="s" data-s="${k}" data-i="${i}"><i class="tw"></i><div class="q"><span class="ii">${k.startsWith('dmg')?gi('cmd')+(S.n===1?'':map(+k[3])):gi(k)}</span><b></b></div>${pm(i,k)}</div>`).join('');
+        box.innerHTML=a.map(k=>k in FLAG?`<div class="s fl" data-s="${k}" data-i="${i}" role="switch" tabindex="0" aria-label="${FLAG[k]}"><i class="tw"></i><div class="q">${gi(k)}${a.length<3||sh>65?`<small>${FLAG[k]}</small>`:''}</div></div>`:`<div class="s${isOwn(k)&&sh>41?' nmd':''}" data-s="${k}" data-i="${i}"><i class="tw"></i>${isOwn(k)&&sh>41?`<span class="nm">${S.own[k]}</span>`:''}<div class="q"><span class="ii">${k.startsWith('dmg')?gi('cmd')+(S.n===1?'':map(+k[3])):isOwn(k)&&sh>41?'':gi(k)}</span><b></b></div>${pm(i,k)}</div>`).join('');
         $$('[data-s]',box).forEach(x=>{tint(x);const q=old.get(x.dataset.s);if(!q)return;x.style.animation='none';const dx=q[0]-x.offsetLeft,dy=q[1]-x.offsetTop;if((dx||dy)&&!still())x.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})})}
       $$('.s.fl',box).forEach(x=>{const v=p.f[x.dataset.s];x.classList.toggle('on',v);x.setAttribute('aria-checked',v)});
       $$('.s:not(.fl)',box).forEach(x=>{const k=x.dataset.s,v=get(p,k);$('b',x).textContent=v;x.classList.toggle('warn',k==='poison'&&v>=8||k.startsWith('dmg')&&v>=18)});
-      if(open)$('.pick',el).innerHTML=`<div class="pg">${[...Object.keys(NUMS).filter(x=>S.show[x]),...foes(i).map(x=>'dmg'+x),...Object.keys(FLAG).filter(x=>S.show[x])].map(x=>{const on=picking.get(i).includes(x);return`<button data-add="${x}" data-i="${i}" class="b${on?' on':''}" aria-pressed="${on}" aria-label="${label(x)}">${x.startsWith('dmg')?map(+x[3]):gi(x)}<small>${x.startsWith('dmg')?S.n===1?'相手'+x[3]:'統率者':label(x)}</small></button>`}).join('')}</div><div class="pxs"><button class="px no b" data-a="pick" data-i="${i}" aria-label="変えずに閉じる">${ln('x')}</button><button class="px ok b" data-ok="${i}">OK</button></div>`;
+      if(open)$('.pick',el).innerHTML=`<div class="pg">${[...Object.keys(NUMS).filter(x=>S.show[x]),...foes(i).map(x=>'dmg'+x),...Object.keys(FLAG).filter(x=>S.show[x]),...Object.keys(S.own)].map(x=>{const on=picking.get(i).includes(x);return`<button data-add="${x}" data-i="${i}" class="b${on?' on':''}" aria-pressed="${on}" aria-label="${label(x)}">${x.startsWith('dmg')?map(+x[3]):gi(x)}<small>${x.startsWith('dmg')?S.n===1?'相手'+x[3]:'統率者':label(x)}</small></button>`}).join('')}<button class="b mk" data-a="own" data-i="${i}" aria-label="名前を付けてカウンターを作る">${gi('own')}<small>作る</small></button></div><div class="pxs"><button class="px no b" data-a="pick" data-i="${i}" aria-label="変えずに閉じる">${ln('x')}</button><button class="px ok b" data-ok="${i}">OK</button></div>`;
     }
   });
 }
 const clock=ms=>{const s=Math.floor(ms/1000),z=n=>String(n).padStart(2,'0'),m=Math.floor(s/60);return[m>=100?Math.floor(m/60)+':'+z(m%60)+':'+z(s%60):z(m)+':'+z(s%60),z(Math.floor(ms/10)%100)]};
 let csOn=false;
+/* 音:ファイルを使わず、その場で作って鳴らす */
+let ac;
+const unlock=()=>{if(!S.opt.snd||!S.down)return;try{ac??=new(self.AudioContext||self.webkitAudioContext)();if(ac.state!=='running')ac.resume()?.catch?.(()=>{})}catch(_){}};
+function chime(end){
+  if(!ac)return;const t0=ac.currentTime+.04;(end?[[988,0],[740,.2],[988,.55],[740,.75],[988,1.1],[740,1.3]]:[[784,0],[1175,.2]]).forEach(([f,t])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(.5,t0+t+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+t+.5);o.connect(g).connect(ac.destination);o.start(t0+t);o.stop(t0+t+.55)});
+}
 let phase=null;
 const ready=()=>S.run===null&&!S.over&&S.el===0;
 // 表示する時間。カウントダウンは、0を過ぎると+で超えた分を出す。段階:0=ふつう、1=残りわずか、2=時間切れ
@@ -361,7 +392,7 @@ function shown(){
 function tick(){
   if(!$('.tm'))return;const[t,c,ph]=shown();$$('.tm').forEach(b=>{const e=b.firstChild;if(e.textContent!==t){e.textContent=t;b.classList.toggle('h',t.length>5)}if(S.opt.cs)e.nextSibling.textContent='.'+c});
   if(ph!==phase){const was=phase;phase=ph;$$('.tm').forEach(b=>{b.classList.toggle('soon',ph===1);b.classList.toggle('late',ph===2);if(was!==null&&ph>was&&!still())b.animate([{scale:'1'},{scale:'1.14'},{scale:'1'}],{duration:520,easing:'cubic-bezier(.34,1.4,.64,1)'})});state();
-    if(was!==null&&ph>was&&S.run!==null){toast(ph===2?'時間切れです':`残り${S.min>5?5:1}分です`);if(S.opt.vib)try{navigator.vibrate?.(ph===2?[90,60,90,60,160]:[60,60,60])}catch(_){}}}
+    if(was!==null&&ph>was&&S.run!==null){if(S.opt.snd){unlock();chime(ph===2)}toast(ph===2?'時間切れです':`残り${S.min>5?5:1}分です`);if(S.opt.vib)try{navigator.vibrate?.(ph===2?[90,60,90,60,160]:[60,60,60])}catch(_){}}}
   if(S.opt.cs&&S.run!==null&&!csOn){csOn=true;const f=()=>{if(!S.opt.cs||S.run===null){csOn=false;return}tick();requestAnimationFrame(f)};requestAnimationFrame(f)}
 }
 const state=()=>$$('.nr em').forEach(e=>e.textContent=S.over?'試合終了':ready()?'開始前':S.run===null?'停止中':phase===2?'時間切れ':'');
@@ -492,14 +523,15 @@ function carry(h,e){
 }
 function drop(h){
   const t=h.tile,k=h.els.map(e=>e.dataset.s);sorted=performance.now();t.style.transform='';t.classList.remove('lift');if(!still())t.animate([{transform:h.tf||'none'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.34,1.4,.64,1)'});
-  const p=S.ps[h.i];p.a=[...k,...p.a.filter(x=>!k.includes(x))];t.parentElement.dataset.key=k.join()+S.n+land;save();
+  const p=S.ps[h.i];p.a=[...k,...p.a.filter(x=>!k.includes(x))];t.parentElement.dataset.key=keyOf(k)+t.parentElement.dataset.sz;save();
 }
 const end=e=>{if(al&&al.id===e.pointerId)return alEnd(e);const id=e.pointerId,q=sorts.get(id);if(q){sorts.delete(id);clearTimeout(q.t);clearInterval(q.r);q.b?.classList.remove('hold');if(q.drag)drop(q);else if(e.type==='pointerup'){if(q.b){if(!q.used)change(q.i,q.b.dataset.k,+q.b.dataset.d)}else if(q.tile.dataset.s in FLAG)flag(q.i,q.tile.dataset.s)}return}
   const h=holds.get(id);if(h){clearTimeout(h.t);clearInterval(h.r);h.b.classList.remove('hold');holds.delete(id)}
   const g=drags.get(id);if(g){drags.delete(id);const d=D[g.i];if(d&&d.mode==='drag'){if(!g.moved){d.mode='';if(e.type==='pointerup'&&!g.stop&&performance.now()-g.t0<600)tapDial(g);else spin(d,S.ps[g.i].life);return}const quiet=performance.now()-g.t>90;d.vel=quiet||still()?0:Math.max(-HEAVY[S.wt].v,Math.min(HEAVY[S.wt].v,g.v));d.mode=Math.abs(d.vel)>.004?'fling':'to';d.to=S.ps[g.i].life;if(still()){d.pos=d.to;d.mode='';dial(d)}else run()}}
   const r=turns.get(id);if(r){turns.delete(id);if(r.moved)settle(r.i,r.now,Math.round(r.now/90)*90);else settle(r.i,r.base,r.base+90)}};
+addEventListener('pointerup',()=>S&&unlock());
 addEventListener('pointerdown',e=>{
-  wake();if(e.button)return;const T=e.target.closest?.bind(e.target);if(!T)return;
+  wake();unlock();if(e.button)return;const T=e.target.closest?.bind(e.target);if(!T)return;
   const ab=T('[data-al]');if(ab){if(al)return;try{ab.setPointerCapture(e.pointerId)}catch(_){}al={id:e.pointerId,b:ab,x:e.clientX,y:e.clientY,d:null,r:0};ab.classList.add('on');return}
   const z=T('[data-z]');if(z){const i=+z.dataset.z,t=performance.now(),o=taps[i];if(o&&t-o.t<380&&Math.hypot(e.clientX-o.x,e.clientY-o.y)<44){taps[i]=null;reset(i)}else taps[i]={t,x:e.clientX,y:e.clientY};return}
   const ro=T('[data-ro]');if(ro){const i=+ro.dataset.ro;if([...turns.values()].some(x=>x.i===i))return;const q=$(`[data-p="${i}"]`).getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2;try{ro.setPointerCapture(e.pointerId)}catch(_){}
@@ -535,7 +567,7 @@ $('#app').addEventListener('click',e=>{
   if(o.z!=null){if(e.detail===0)reset(+o.z);return}
   if(o.add)return choose(i,o.add);if(o.ok!=null)return applyPick(+o.ok);
   if(o.a==='pick'){picking.has(i)?picking.delete(i):picking.set(i,items(S.ps[i],i));draw();if(!picking.has(i))dial(D[i]);return}
-  if(o.a==='pause')pause();else if(o.a==='finish')finish();else if(o.a==='dice')dice(S.die,i);else open(o.a);
+  if(o.a==='pause')pause();else if(o.a==='finish')finish();else if(o.a==='dice')dice(S.die,i);else{ui.for=o.a==='own'?i:-1;open(o.a)}
 });
 
 /* ダイス:ふわっと出て、でたらめな数字が高速で入れ替わって止まる。6個まで同時に振れる。タップで消える */
@@ -562,6 +594,8 @@ function close(){$('#stage').classList.remove('open');$('#app').inert=false;if(S
 const head=t=>`<div class="head"><h2 id="ttl">${t}</h2><button data-x="close" aria-label="閉じる">${ln('x')}</button></div>`;
 const sw=(k,t,s='',off)=>`<button class="sw" role="switch" data-opt="${k}" aria-checked="${S.opt[k]&&!off}"${off?' disabled':''}><span>${t}${s?`<small>${s}</small>`:''}</span><i></i></button>`;
 const seg=(key,a,cur)=>`<div class="g">${a.map(([v,t])=>`<button class="o" data-${key}="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
+const sgn=v=>v>0?'+'+v:v<0?'−'+-v:'0';
+function ranges(){const p=adjust(S.col,{l:0,s:S.adj.s}).p0,[h]=toHsl(S.col.p0),q=toHsl(p)[1];$$('[data-adj]').forEach(e=>e.style.setProperty('--rt',e.dataset.adj==='l'?`linear-gradient(90deg,${toHex(h,q,.02)},${toHex(h,q,.4)},${toHex(h,q*.6,.9)})`:`linear-gradient(90deg,#777,${toHex(h,toHsl(S.col.p0)[1]?1:0,.5)})`))}
 function sheet(){
   const k=ui.sheet,el=$('#sheet');$('#stage').classList.toggle('cm',k==='color');
   if(k==='menu'){
@@ -569,45 +603,64 @@ function sheet(){
     el.innerHTML=head('メニュー')+`<h3 style="margin-top:0">人数</h3>${seg('n',[1,2,3,4].map(n=>[n,n+'人']),pend.n)}
     <h3>初期ライフ</h3><div class="g lf">${[[20,'スタンダード'],[25,'ブロール'],[30,'双頭巨人'],[40,'統率者']].map(([v,t])=>`<button class="o" data-life="${v}" aria-pressed="${pend.start===v}"><em>${v}</em><small>${t}</small></button>`).join('')}</div><div class="stp"><button class="o" data-st="-1" aria-label="1減らす">${ln('minus')}</button><input class="f" id="stv" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="初期ライフ(1〜999)" value="${pend.start}"><button class="o" data-st="1" aria-label="1増やす">${ln('plus')}</button></div><p class="hint">ライフの数字の真ん中をすばやく2回押すと、この値に戻ります。</p>
     <button class="o go" style="margin-top:14px" data-x="new">この設定で新しい対戦</button>
-    <h3>時間</h3>${seg('down',[[0,'経過時間'],[1,'カウントダウン']],+S.down)}${S.down?`<div class="g" style="margin-top:8px">${[30,40,50,80].map(v=>`<button class="o" data-min="${v}" aria-pressed="${S.min===v}">${v}分</button>`).join('')}</div><div class="stp"><button class="o" data-ms="-1" aria-label="1分減らす">${ln('minus')}</button><input class="f" id="tmv" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="制限時間(分)" value="${S.min}"><button class="o" data-ms="1" aria-label="1分増やす">${ln('plus')}</button></div><p class="hint">${S.min>5?'残り5分':'残り1分'}で枠の色が変わります。0を過ぎると、超えた時間を+で出します。</p>`:''}${sw('cs','1/100秒まで表示')}
+    <h3>時間</h3>${seg('down',[[0,'経過時間'],[1,'カウントダウン']],+S.down)}${S.down?`<div class="g" style="margin-top:8px">${[30,40,50,80].map(v=>`<button class="o" data-min="${v}" aria-pressed="${S.min===v}">${v}分</button>`).join('')}</div><div class="stp"><button class="o" data-ms="-1" aria-label="1分減らす">${ln('minus')}</button><input class="f" id="tmv" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="制限時間(分)" value="${S.min}"><button class="o" data-ms="1" aria-label="1分増やす">${ln('plus')}</button></div><p class="hint">${S.min>5?'残り5分':'残り1分'}で枠の色が変わります。0を過ぎると、超えた時間を+で出します。</p>${sw('snd','残り時間を音で知らせる','消音モードや音量0のときは鳴りません')}<button class="o" style="width:100%;margin-top:8px" data-x="chime">音を試す</button>`:''}${sw('cs','1/100秒まで表示')}
     <h3>画面の向き</h3>${seg('ori',[['port','縦'],['land','横']],S.ori)}<button class="o" style="width:100%;margin-top:8px" data-x="dirs">エリアの向きを最初に戻す</button>
     <h3>記録</h3><button class="o" style="width:100%" data-x="hist">履歴と取り消し</button>
-    <h3>見た目</h3><button class="o go" style="margin:0" data-x="color">配色を変える</button><h3>数字の書体</h3><div class="fo">${Object.entries(FONT).map(([x,t])=>`<button class="o" data-font="${x}" aria-pressed="${S.font===x}"><em style="font-family:N-${x}">20</em><small>${t}</small></button>`).join('')}</div>${sw('anim','アニメーション')}${sw('dots','点の背景')}${sw('slider','ダイヤル')}${sw('low','ライフが5以下でエリアの色を変える')}
+    <h3>見た目</h3><button class="o go" style="margin:0" data-x="color">アプリの色を変える</button><h3>数字の書体</h3><div class="fo">${Object.entries(FONT).map(([x,t])=>`<button class="o" data-font="${x}" aria-pressed="${S.font===x}"><em style="font-family:N-${x}">20</em><small>${t}</small></button>`).join('')}</div>${sw('anim','アニメーション')}${sw('dots','点の背景')}${sw('slider','ダイヤル')}${sw('low','ライフが減ったらエリアを赤くする')}${S.opt.low?`<div class="stp"><button class="o" data-lw="-1" aria-label="1減らす">${ln('minus')}</button><input class="f" id="lwv" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="赤くなり始めるライフ" value="${S.low}"><button class="o" data-lw="1" aria-label="1増やす">${ln('plus')}</button></div><p class="hint">ライフがこの値以下になると赤く鼓動します。</p>`:''}${sw('psn','毒が8以上でエリアを緑にする')}
     <h3>ダイヤルの重さ</h3>${seg('wt',[[0,'軽い'],[1,'普通'],[2,'重い']],S.wt)}
     <h3>使うカウンター</h3><div class="cs">${[...Object.entries(NUMS),['cmd','統率者ダメージ'],...Object.entries(FLAG)].map(([x,t])=>`<button data-show="${x}" aria-pressed="${S.show[x]}">${gi(x)}${t}</button>`).join('')}</div>
+    <button class="o" style="width:100%;margin-top:8px" data-x="own">自分のカウンターを作る・直す</button>
     <h3>ダイスの面</h3>${seg('faces',[4,6,8,10,12,20,100].map(n=>[n,n]),S.faces)}
     <h3>ダイスの個数</h3>${seg('cn',[1,2,3,4,5,6].map(n=>[n,n]),S.cnt)}
     <h3>動作</h3>${sw('vib','押したときの振動',noV?'この端末・ブラウザは振動に対応していません':'',noV)}${sw('wake','使っている間は画面を消さない',noW?'この端末・ブラウザは対応していません':ui.wake,noW)}
     <p class="hint" id="fps">描画の速さを測っています…</p><div class="ver"><span>Ver.${VER}</span><claude-share></claude-share><button data-x="news">使い方と更新内容</button></div>${er.length?`<p class="err">エラーの記録(新しい3件)<br>${er.slice(-3).reverse().map(esc).join('<br>')}</p>`:''}`;
   }else if(k==='color'){
-    const same=c=>{const f=fixPal(c);return Object.keys(f).every(x=>f[x].toLowerCase()===S.col[x].toLowerCase())},card=(t,c,own)=>`<div class="pw"><button class="pal" data-pal="${esc(t)}" data-own="${own?1:''}" aria-pressed="${same(c)}"><i>${['bg','p0','p1','num','acc'].map(x=>`<u style="background:${c[x]}"></u>`).join('')}</i><span>${esc(t)}</span></button>${own?`<button class="del" data-del="${esc(t)}" aria-label="${esc(t)}を削除">${ln('x')}</button>`:''}</div>`;
+    const same=c=>{const f=fixPal(c);return !S.adj.l&&!S.adj.s&&Object.keys(f).every(x=>f[x].toLowerCase()===S.col[x].toLowerCase())},card=(t,c,own)=>`<div class="pw"><button class="pal" data-pal="${esc(t)}" data-own="${own?1:''}" aria-pressed="${same(c)}"><i>${['bg','p0','p1','num','acc'].map(x=>`<u style="background:${c[x]}"></u>`).join('')}</i><span>${esc(t)}</span></button>${own?`<button class="del" data-del="${esc(t)}" aria-label="${esc(t)}を削除">${ln('x')}</button>`:''}</div>`;
     const cur=ui.part||='p0',nm=x=>COL[x]||OPT[x],ico=x=>/^p\d$/.test(x)&&S.n>1&&+x[1]<S.n?map(+x[1]):x.startsWith('k_')?gi(x.slice(2)):'',v=S.col[cur],known=SW.some(([,h])=>h.toLowerCase()===v.toLowerCase());
-    el.innerHTML=head('配色')+`<div class="scr">${Object.entries(PRE).map(([t,c])=>card(t,c)).join('')}${Object.entries(S.pals).map(([t,c])=>card(t,c,1)).join('')}</div>
+    el.innerHTML=head('アプリの色')+`<h3 style="margin-top:0">マナの色</h3><div class="pals mn4">${Object.entries(MANA).map(([t,c])=>card(t,c)).join('')}</div>
+    <h3>全体の明度・彩度</h3>${[['l','明度'],['s','彩度']].map(([x,t])=>`<label class="rg"><span>${t}</span><input type="range" min="-100" max="100" step="1" data-adj="${x}" value="${S.adj[x]}" aria-label="${t}"><output>${sgn(S.adj[x])}</output></label>`).join('')}<button class="o" style="width:100%" data-x="adj0">明度・彩度を元に戻す</button>
+    <h3>そのほかの配色</h3><div class="scr">${Object.entries(PRE).filter(([t])=>!(t in MANA)).map(([t,c])=>card(t,c)).join('')}${Object.entries(S.pals).map(([t,c])=>card(t,c,1)).join('')}</div>
     ${PART.map(([t,a])=>`<h3>${t}</h3><div class="pt">${a.map(x=>`<button data-part="${x}" aria-pressed="${x===cur}"><u class="${S.col[x]?'':'au'}" style="${S.col[x]?'background:'+S.col[x]:''}"></u>${ico(x)}${nm(x)}</button>`).join('')}</div>`).join('')}
     <p class="hint">読みにくい組み合わせのときは、文字だけ自動で白か黒に替わります。</p>
     <h3>今の配色を保存(同じ名前は上書き)</h3><div class="nms"><input class="f" id="pname" maxlength="12" autocomplete="off" placeholder="名前" aria-label="配色の名前"><button class="o" data-x="psave">保存</button></div>
     <h3>ほかの端末へ移す</h3><textarea class="f" id="ptext" aria-label="配色のデータ" placeholder="コピーした配色のデータを貼り付けます"></textarea><div class="g" style="margin-top:8px"><button class="o" data-x="pcopy">今の配色をコピー</button><button class="o" data-x="pload">貼り付けた配色を使う</button></div>
     <button class="o go" data-x="menu">メニューに戻る</button>
     <div class="sws"><p>「${nm(cur)}」の色</p><div>${cur in OPT?`<button data-sw="" aria-pressed="${!v}">自動</button>`:''}${SW.map(([t,h])=>`<button data-sw="${h}" style="background:${h}" aria-label="${t}" aria-pressed="${h.toLowerCase()===v.toLowerCase()}"></button>`).join('')}<label aria-pressed="${!!v&&!known}">自由<input type="color" id="c-free" aria-label="自由に選ぶ" value="${v||'#888888'}"></label></div></div>`;
+    ranges();
+  }else if(k==='own'){
+    const a=Object.entries(S.own);el.innerHTML=head('自分のカウンター')+`<div class="owr nw1"><input class="f" id="oname" maxlength="10" autocomplete="off" placeholder="名前(10文字まで)" aria-label="新しいカウンターの名前"><button class="o go" style="margin:0" data-x="oadd">作る</button></div>
+    <p class="hint">6個まで作れます。${ui.for>=0?'作ると、選んだ状態で追加の画面に戻ります。':'エリアの右上のボタンから並べられます。'}</p>${a.length?'<h3>作ったカウンター(名前を直せます)</h3>':''}${a.map(([x,t])=>`<div class="owr"><input class="f" data-own="${x}" maxlength="10" autocomplete="off" value="${t}" aria-label="${t}の名前"><button class="o" data-odel="${x}" aria-label="${t}を削除">${ln('x')}</button></div>`).join('')}${ui.for>=0?'<button class="o" style="width:100%;margin-top:8px" data-x="close">戻る</button>':'<button class="o" style="width:100%;margin-top:8px" data-x="menu">メニューに戻る</button>'}`;
   }else if(k==='hist'){
     const m=h=>h.i==null||S.n===1||h.prev.n!==S.n?'':map(h.i);
     el.innerHTML=head('履歴')+(S.hist.length?S.hist.map(h=>h.note?`<div class="row"><span>${m(h)}${esc(h.note)}</span><span>${esc(h.path)}</span><b></b></div>`:`<div class="row"><span>${m(h)}${label(h.k)}</span><span>${h.from} → ${h.to}</span><b>${h.to>=h.from?'+':'−'}${Math.abs(h.to-h.from)}</b></div>`).join('')+'<button class="o" style="width:100%;margin-top:8px" data-x="undo">最後の操作を取り消す</button>':'<p class="none">まだ変化がありません。<br>ライフやカウンターを動かすと、ここに残ります。</p>');
   }else{
-    el.innerHTML=head('使い方')+`<ul><li>数字の右の+で1増え、左の−で1減ります。押し続けると10ずつ動きます</li><li>下のダイヤルの数字は今のライフです。目盛りを左へ送ると増え、右へ送ると減ります。見えている目盛りや数字を押すと、そこへ動きます</li><li>左上のボタンでエリアの向きが変わります。なぞると好きな向きに回せます</li><li>数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで変えられます</li><li>右上のボタンでカウンターを選びます。いくつでも選べて、OKで並びます。並んだカウンターは、なぞって並べ替えられます</li><li>統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります</li><li>ダイスのボタンは各エリアにあり、押した人の向きで結果が出ます</li><li>左のボタンは、押すたびに 開始→終了→リセット と変わります。真ん中のボタンは時間のスタート・ストップです</li><li>メニューの隣のボタンの上でなぞると、全員の向きがそろいます。なぞった方向が文字の下側です</li><li>時間は、メニューでカウントダウンに切り替えられます</li></ul>${NEWS.map(([v,a])=>`<h3>Ver.${v} の内容</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<button class="o go b" data-x="close">はじめる</button><p class="cred">カウンターのアイコン:<a href="https://game-icons.net">game-icons.net</a>(Lorc、Delapouite ほか、CC BY 3.0)。非公式の個人制作アプリです。</p>`;
+    el.innerHTML=head('使い方')+`<ul><li>数字の右の+で1増え、左の−で1減ります。押し続けると10ずつ動きます</li><li>下のダイヤルの数字は今のライフです。目盛りを左へ送ると増え、右へ送ると減ります。見えている目盛りや数字を押すと、そこへ動きます</li><li>左上のボタンでエリアの向きが変わります。なぞると好きな向きに回せます</li><li>数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで変えられます</li><li>右上のボタンでカウンターを選びます。いくつでも選べて、OKで並びます。並んだカウンターは、なぞって並べ替えられます</li><li>統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります</li><li>ダイスのボタンは各エリアにあり、押した人の向きで結果が出ます</li><li>左のボタンは、押すたびに 開始→終了→リセット と変わります。真ん中のボタンは時間のスタート・ストップです</li><li>メニューの隣のボタンの上でなぞると、全員の向きがそろいます。なぞった方向が文字の下側です</li><li>カウンターを選ぶ画面の「作る」で、名前を自由に付けたカウンターを作れます</li><li>時間は、メニューでカウントダウンに切り替えられます</li></ul>${NEWS.map(([v,a])=>`<h3>Ver.${v} の内容</h3><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}<button class="o go b" data-x="close">はじめる</button><p class="cred">カウンターのアイコン:<a href="https://game-icons.net">game-icons.net</a>(Lorc、Delapouite ほか、CC BY 3.0)。非公式の個人制作アプリです。</p>`;
   }
 }
-const redo=()=>{const e=$('#sheet'),y=e.scrollTop,x=$('.scr',e)?.scrollLeft;sheet();e.scrollTop=y;if(x)$('.scr',e).scrollLeft=x};
+const redo=()=>{const e=$('#sheet'),y=e.scrollTop,x=$$('.scr',e).map(q=>q.scrollLeft);sheet();e.scrollTop=y;$$('.scr',e).forEach((q,j)=>q.scrollLeft=x[j]||0)};
 const setStart=v=>{v=int(v,0);if(v<1||v>999){toast('初期ライフは1〜999で決めてください');v=pend.start}pend.start=S.start=v;save();$('#stv').value=v;$$('#sheet [data-life]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.life===v))};
+const setLow=v=>{v=int(v,0);if(v<1||v>99)toast('1〜99で決めてください');else{S.low=v;draw();save()}redo()};
+function makeOwn(t){
+  t=fixName(t);if(!t)return toast('カウンターの名前を入れてください');if([...Object.values(S.own),...Object.values(NUMS),...Object.values(FLAG)].includes(t))return toast('「'+t+'」はもうあります');if(Object.keys(S.own).length>=6)return toast('作れるのは6個までです。使わないものを消してください');
+  const k='u'+ ++S.oid,i=ui.for;S.own[k]=t;S.ps.forEach(p=>p.c[k]=0);save();
+  if(i>=0&&picking.has(i)){close();draw();choose(i,k);const b=$(`[data-p="${i}"] [data-add="${k}"]`);b?.scrollIntoView({block:'nearest'})}else{draw();redo()}toast('「'+t+'」を作りました');
+}
 const setMin=v=>{v=int(v,0);if(v<1||v>999)toast('制限時間は1〜999分で決めてください');else{S.min=v;phase=null;clockUI();save()}redo()};
-$('#sheet').addEventListener('change',e=>{if(e.target.id==='tmv')return setMin(parseInt(e.target.value.normalize('NFKC'),10));if(e.target.id==='stv')setStart(parseInt(e.target.value.normalize('NFKC'),10))});
+$('#sheet').addEventListener('change',e=>{const ow=e.target.dataset.own;if(ow){const t=fixName(e.target.value),dup=Object.entries(S.own).some(([k,x])=>k!==ow&&x===t);if(!t||dup){toast(t?'「'+t+'」はもうあります':'名前を入れてください')}else{S.own[ow]=t;draw();save()}e.target.value=S.own[ow];return}
+  if(e.target.id==='lwv')return setLow(parseInt(e.target.value.normalize('NFKC'),10));if(e.target.id==='tmv')return setMin(parseInt(e.target.value.normalize('NFKC'),10));if(e.target.id==='stv')setStart(parseInt(e.target.value.normalize('NFKC'),10))});
 $('#dim').addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;$('#dice')?$('#dice').click():close()});
 $('#sheet').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const o=b.dataset;
-  if(o.x==='close')close();else if(o.x==='new')newGame(pend.n,pend.start);else if(['news','color','menu','hist'].includes(o.x))open(o.x);
+  if(o.x==='close')close();else if(o.x==='new')newGame(pend.n,pend.start);else if(['news','color','menu','hist','own'].includes(o.x))open(o.x);
   else if(o.n||o.life){if(o.n){pend.n=+o.n;pend.start=pend.n>2?40:pend.start===40&&S.start!==40?20:pend.start}else pend.start=S.start=+o.life;save();$('#stv').value=pend.start;$$('#sheet [data-n]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===pend.n));$$('#sheet [data-life]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.life===pend.start))}
   else if(o.down){S.down=o.down==='1';phase=null;clockUI();save();redo()}
   else if(o.min||o.ms)setMin(o.min?+o.min:S.min+ +o.ms);
+  else if(o.x==='chime'){S.opt.snd?(unlock(),setTimeout(()=>{chime(false);setTimeout(()=>chime(true),1100)},60)):toast('音がオフになっています')}
+  else if(o.lw)setLow(S.low+ +o.lw);
+  else if(o.x==='adj0'){S.adj={l:0,s:0};colors();save();redo()}
+  else if(o.x==='oadd')makeOwn($('#oname').value);
+  else if(o.odel){const t=S.own[o.odel];delete S.own[o.odel];S.ps.forEach(p=>{p.a=p.a.filter(k=>k!==o.odel);delete p.c[o.odel]});for(const[i,a]of picking)picking.set(i,a.filter(k=>k!==o.odel));draw();save();redo();toast('「'+t+'」を削除しました')}
   else if(o.st)setStart(pend.start+ +o.st);
   else if(o.ori){S.ori=o.ori;layout();save();redo()}
   else if(o.x==='dirs'){S.dir=[];build();save();toast('向きを最初に戻しました')}
@@ -617,16 +670,17 @@ $('#sheet').addEventListener('click',e=>{
   else if(o.cn){S.cnt=+o.cn;save();redo()}
   else if(o.faces){S.faces=+o.faces;save();redo()}
   else if(o.show){S.show[o.show]=!S.show[o.show];b.setAttribute('aria-pressed',S.show[o.show]);build();save()}
-  else if(o.opt){S.opt[o.opt]=!S.opt[o.opt];b.setAttribute('aria-checked',S.opt[o.opt]);colors();draw();if(o.opt==='cs')clockUI();save();if(o.opt==='wake')S.opt.wake?wake():lock?.release()}
+  else if(o.opt){S.opt[o.opt]=!S.opt[o.opt];b.setAttribute('aria-checked',S.opt[o.opt]);colors();draw();if(o.opt==='cs')clockUI();if(o.opt==='low')redo();save();if(o.opt==='wake')S.opt.wake?wake():lock?.release()}
   else if(o.part){ui.part=o.part;redo()}
   else if(o.sw!=null){S.col[ui.part]=o.sw;colors();save();redo()}
-  else if(o.pal){S.col=fixPal((o.own?S.pals:PRE)[o.pal]);colors();save();redo()}
+  else if(o.pal){S.col=fixPal((o.own?S.pals:PRE)[o.pal]);S.adj={l:0,s:0};colors();save();redo()}
   else if(o.del){delete S.pals[o.del];save();redo();toast('「'+o.del+'」を削除しました')}
-  else if(o.x==='psave'){const t=$('#pname').value.trim();if(!t)return toast('配色の名前を入れてください');if(t in PRE)return toast('その名前は最初からある配色です。別の名前にしてください');if(!(t in S.pals)&&Object.keys(S.pals).length>=12)return toast('保存できるのは12個までです');S.pals[t]={...S.col};save();redo();toast('「'+t+'」を保存しました')}
-  else if(o.x==='pcopy'){const t=JSON.stringify(S.col);$('#ptext').value=t;const p=navigator.clipboard?.writeText(t);p?p.then(()=>toast('コピーしました'),()=>toast('上の欄の文字を選んでコピーしてください')):toast('上の欄の文字を選んでコピーしてください')}
-  else if(o.x==='pload'){let c;try{c=JSON.parse($('#ptext').value)}catch(_){}if(!okPal(c))return toast('配色のデータとして読めませんでした');S.col=fixPal(c);colors();save();redo();toast('配色を読み込みました')}
+  else if(o.x==='psave'){const t=$('#pname').value.trim();if(!t)return toast('配色の名前を入れてください');if(t in PRE)return toast('その名前は最初からある配色です。別の名前にしてください');if(!(t in S.pals)&&Object.keys(S.pals).length>=12)return toast('保存できるのは12個までです');S.col=adjust(S.col);S.adj={l:0,s:0};S.pals[t]={...S.col};colors();save();redo();toast('「'+t+'」を保存しました')}
+  else if(o.x==='pcopy'){const t=JSON.stringify(adjust(S.col));$('#ptext').value=t;const p=navigator.clipboard?.writeText(t);p?p.then(()=>toast('コピーしました'),()=>toast('上の欄の文字を選んでコピーしてください')):toast('上の欄の文字を選んでコピーしてください')}
+  else if(o.x==='pload'){let c;try{c=JSON.parse($('#ptext').value)}catch(_){}if(!okPal(c))return toast('配色のデータとして読めませんでした');S.col=fixPal(c);S.adj={l:0,s:0};colors();save();redo();toast('配色を読み込みました')}
 });
-$('#sheet').addEventListener('input',e=>{const o=e.target.dataset;if(e.target.id==='c-free'){S.col[ui.part]=e.target.value;const u=$('[data-part][aria-pressed=true] u');u.className='';u.style.background=e.target.value;$$('[data-sw]').forEach(x=>x.setAttribute('aria-pressed',false));e.target.parentElement.setAttribute('aria-pressed',true);colors();save()}});
+let adjQ=0;
+$('#sheet').addEventListener('input',e=>{const o=e.target.dataset;if(o.adj){let v=+e.target.value;if(Math.abs(v)<5)v=0;S.adj[o.adj]=v;e.target.nextElementSibling.textContent=sgn(v);if(!adjQ)adjQ=requestAnimationFrame(()=>{adjQ=0;colors();ranges();$$('.pal').forEach(x=>x.setAttribute('aria-pressed',false))});save();return}if(e.target.id==='c-free'){S.col[ui.part]=e.target.value;const u=$('[data-part][aria-pressed=true] u');u.className='';u.style.background=e.target.value;$$('[data-sw]').forEach(x=>x.setAttribute('aria-pressed',false));e.target.parentElement.setAttribute('aria-pressed',true);colors();save()}});
 $('#sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
 
 /* 描画の速さを測ってメニューに出す */
