@@ -197,8 +197,8 @@ input[type=color]{width:52px;height:36px;padding:0;border:1px solid var(--bord);
 
 <script>
 {
-const VER='2.9';
-const NEWS=[['2.9',['プレイヤーごとに、マナの色を選べます','2色の組み合わせの配色を10種類追加','自分のカウンターに、37種類の絵を付けられます','統率者ダメージが18以上で、エリアが紫色に鼓動します','鼓動を1回ずつに変更。外から色がグッと入ってきます。速さと強さを選べます','制限時間モードのボタンを追加。初めは公式大会と同じ50分です','操作の音を追加(オン・オフと音量はメニューの「サウンド」)']],['2.8',['アプリ全体の色に、マナの色(白・青・黒・赤・緑・無色・多色)を追加。明度と彩度はスライダーで調整できます','名前を自由に付けられるカウンター(6個まで)','毒が8以上で、エリアが緑色に鼓動します。残りライフの赤色も鼓動するようになりました','色が変わり始めるライフの値を決められます','カウントダウンの残り5分と時間切れを、音でも知らせます']],['2.7',['メニューの隣に、全員の向きをそろえるボタンを追加。上でなぞった方向が文字の下側になります','全員が同じ向きのとき、メニューやお知らせもその向きで出ます','制限時間から減っていくカウントダウン。残り5分で枠の色が変わります(メニューの「時間」で切り替え)','左のボタンが 開始→終了→リセット の順に切り替わります。新しい対戦は、開始を押すまで時間が動きません','ライフが5以下になると、エリアの色がじわっと変わります']],['2.6',['時間にも、ボタンと同じ枠を付けました','時間はどの向き・人数でも、エリアの上の端に、ほかのボタンと並んで出ます','全員が同じ向きになると、真ん中のボタンの絵もその向きに回ります']],['2.5',['ライフの数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで自由に決められます','統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります','カウンターをいくつでも選んで、OKでまとめて追加できます','時間を、それぞれのエリアの上の真ん中に表示','画面の真ん中は、時間のスタート・ストップのボタンに','ダイスのボタンを各エリアへ。押した人の向きで結果が出ます']],['2.4',['ダイヤルの目盛りや数字を押すと、そこが真ん中に来ます','ダイヤルの重さを3段階で選べます','ダイスを6個まで同時に振れます','時間の一時停止と、試合終了ボタン','時間を1/100秒まで出せます','数字の書体を8種類から選べます','カウンターがダイヤルの下に並ぶ形に変更']],['2.3',['ダイヤルの数字を、今のライフと同じ数字に変更','経過時間を真ん中に配置','+と−を大きくし、位置を固定','1人用も、カウンターをボタンから追加する形に','カウンターのアイコンと数字を大きく','数字の上下タップ、「開始から」の表示、履歴ボタンをなくしました(履歴はメニューの中)']],['2.2',['ダイヤルに数字を追加(開始ライフが0、右が+、10ごと)','数字の右に+、左に−のボタン。上下のタップもそのまま使えます','カウンターをなぞって並べ替え','カウンターを1つ選ぶと、自動で元の画面に戻ります','カウンターにも動きと色の広がり','ダイスはでたらめな数字が高速で入れ替わります。枠は動きません','パーツごと・カウンターごとに、並んだ色から選べます']],['2.1',['スライダーを、どこまでも回せるダイヤルに変更','エリアを回すボタン(押すと時計回り、なぞると自由に回転)','追加したカウンターがダイヤルの上に並びます','数字の上半分で増え、下半分で減ります','増えると緑、減ると赤が広がります','描画を最大120fpsに','傾き検知・プレイヤー名・「戻す」ボタンをなくしました']],['2.0',['1人用と3人対戦を追加(最大4人)','スライダーと±5ボタン','経過時間の表示(押すと上下が逆になります)','ふわっと出るダイス。タップで消えます','カウンターを12種類に増やし、アイコンを付けました','縦向き・横向きの切り替え','パーツごとの配色と、アニメーションのオン・オフ','グラフとターンの表示はなくしました']],['1.0',['2人対戦と4人の統率者戦','履歴と「戻す」、続きから再開']]];
+const VER='2.10';
+const NEWS=[['2.10',['音をすべてなくしました(操作の音・残り時間のお知らせ音)']],['2.9',['プレイヤーごとに、マナの色を選べます','2色の組み合わせの配色を10種類追加','自分のカウンターに、37種類の絵を付けられます','統率者ダメージが18以上で、エリアが紫色に鼓動します','鼓動を1回ずつに変更。外から色がグッと入ってきます。速さと強さを選べます','制限時間モードのボタンを追加。初めは公式大会と同じ50分です','操作の音を追加(オン・オフと音量はメニューの「サウンド」)']],['2.8',['アプリ全体の色に、マナの色(白・青・黒・赤・緑・無色・多色)を追加。明度と彩度はスライダーで調整できます','名前を自由に付けられるカウンター(6個まで)','毒が8以上で、エリアが緑色に鼓動します。残りライフの赤色も鼓動するようになりました','色が変わり始めるライフの値を決められます','カウントダウンの残り5分と時間切れを、音でも知らせます']],['2.7',['メニューの隣に、全員の向きをそろえるボタンを追加。上でなぞった方向が文字の下側になります','全員が同じ向きのとき、メニューやお知らせもその向きで出ます','制限時間から減っていくカウントダウン。残り5分で枠の色が変わります(メニューの「時間」で切り替え)','左のボタンが 開始→終了→リセット の順に切り替わります。新しい対戦は、開始を押すまで時間が動きません','ライフが5以下になると、エリアの色がじわっと変わります']],['2.6',['時間にも、ボタンと同じ枠を付けました','時間はどの向き・人数でも、エリアの上の端に、ほかのボタンと並んで出ます','全員が同じ向きになると、真ん中のボタンの絵もその向きに回ります']],['2.5',['ライフの数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで自由に決められます','統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります','カウンターをいくつでも選んで、OKでまとめて追加できます','時間を、それぞれのエリアの上の真ん中に表示','画面の真ん中は、時間のスタート・ストップのボタンに','ダイスのボタンを各エリアへ。押した人の向きで結果が出ます']],['2.4',['ダイヤルの目盛りや数字を押すと、そこが真ん中に来ます','ダイヤルの重さを3段階で選べます','ダイスを6個まで同時に振れます','時間の一時停止と、試合終了ボタン','時間を1/100秒まで出せます','数字の書体を8種類から選べます','カウンターがダイヤルの下に並ぶ形に変更']],['2.3',['ダイヤルの数字を、今のライフと同じ数字に変更','経過時間を真ん中に配置','+と−を大きくし、位置を固定','1人用も、カウンターをボタンから追加する形に','カウンターのアイコンと数字を大きく','数字の上下タップ、「開始から」の表示、履歴ボタンをなくしました(履歴はメニューの中)']],['2.2',['ダイヤルに数字を追加(開始ライフが0、右が+、10ごと)','数字の右に+、左に−のボタン。上下のタップもそのまま使えます','カウンターをなぞって並べ替え','カウンターを1つ選ぶと、自動で元の画面に戻ります','カウンターにも動きと色の広がり','ダイスはでたらめな数字が高速で入れ替わります。枠は動きません','パーツごと・カウンターごとに、並んだ色から選べます']],['2.1',['スライダーを、どこまでも回せるダイヤルに変更','エリアを回すボタン(押すと時計回り、なぞると自由に回転)','追加したカウンターがダイヤルの上に並びます','数字の上半分で増え、下半分で減ります','増えると緑、減ると赤が広がります','描画を最大120fpsに','傾き検知・プレイヤー名・「戻す」ボタンをなくしました']],['2.0',['1人用と3人対戦を追加(最大4人)','スライダーと±5ボタン','経過時間の表示(押すと上下が逆になります)','ふわっと出るダイス。タップで消えます','カウンターを12種類に増やし、アイコンを付けました','縦向き・横向きの切り替え','パーツごとの配色と、アニメーションのオン・オフ','グラフとターンの表示はなくしました']],['1.0',['2人対戦と4人の統率者戦','履歴と「戻す」、続きから再開']]];
 const KEY='mtg-life',ERR='mtg-life-err';
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -249,13 +249,13 @@ function adjust(c,a=S.adj){
 const fixName=t=>[...String(t).normalize('NFC').replace(/[<>&"'`\\]/g,'').trim()].slice(0,10).join('');
 const isOwn=k=>k in S.own;
 const fresh=life=>({life,dmg:[0,0,0,0],c:Object.fromEntries(Object.keys(NUMS).map(k=>[k,0])),f:{mon:false,ini:false,bls:false},a:[]});
-const DEF=()=>({v:3,n:2,start:20,el:0,run:null,over:false,down:false,min:50,low:5,own:{},oic:{},oid:0,pc:[],bt:1,bs:1,vol:1,adj:{l:0,s:0},first:-1,ps:[fresh(20),fresh(20)],dir:[],hist:[],ori:'port',die:'20',faces:20,cnt:1,wt:1,font:'std',col:fixPal(PRE.計器),pals:{},show:Object.fromEntries([...Object.keys(NUMS),...Object.keys(FLAG),'cmd'].map(k=>[k,true])),opt:{anim:true,dots:true,slider:true,vib:true,wake:true,cs:false,low:true,psn:true,cdm:true,snd:true,sfx:true},seen:''});
+const DEF=()=>({v:3,n:2,start:20,el:0,run:null,over:false,down:false,min:50,low:5,own:{},oic:{},oid:0,pc:[],bt:1,bs:1,adj:{l:0,s:0},first:-1,ps:[fresh(20),fresh(20)],dir:[],hist:[],ori:'port',die:'20',faces:20,cnt:1,wt:1,font:'std',col:fixPal(PRE.計器),pals:{},show:Object.fromEntries([...Object.keys(NUMS),...Object.keys(FLAG),'cmd'].map(k=>[k,true])),opt:{anim:true,dots:true,slider:true,vib:true,wake:true,cs:false,low:true,psn:true,cdm:true},seen:''});
 const int=(v,d)=>Number.isFinite(v)?Math.trunc(v):d;
 const isDmg=(k,i,n)=>/^dmg[0-3]$/.test(k)&&+k[3]!==i&&(n===1||+k[3]<n);
 // 保存データは項目ごとに確かめる。前のバージョンのデータも引き継ぐ
 function clean(d){
   const s=DEF();if(!d||typeof d!=='object')return s;
-  s.n=[1,2,3,4].includes(d.n)?d.n:2;s.start=Math.min(999,Math.max(1,int(d.start,20)));s.first=Math.min(s.n-1,Math.max(-1,int(d.first,-1)));{const now=Date.now(),m=Math.min(now,int(d.run,int(d.t0,now)));s.el=Math.max(0,int(d.el,0));s.over=d.over===true;s.run=s.over||d.run===null?null:m;s.down=d.down===true;s.min=Math.min(999,Math.max(1,int(d.min,50)));s.low=Math.min(99,Math.max(1,int(d.low,5)));for(const k in s.adj)s.adj[k]=Math.min(100,Math.max(-100,int(d.adj?.[k],0)));for(const[k,t]of Object.entries(d.own||{}))if(/^u\d+$/.test(k)&&fixName(t)&&Object.keys(s.own).length<6)s.own[k]=fixName(t);for(const k in s.own)if(d.oic?.[k] in OIC)s.oic[k]=d.oic[k];for(const k of['bt','bs','vol'])if([0,1,2].includes(d[k]))s[k]=d[k];if(Array.isArray(d.pc))s.pc=d.pc.slice(0,4).map(q=>q&&PCK.every(k=>k==='duo'?!q[k]||HEX.test(q[k]):HEX.test(q[k]))?Object.fromEntries(PCK.map(k=>[k,q[k]||''])):null);s.oid=Math.max(0,int(d.oid,0),...Object.keys(s.own).map(k=>+k.slice(1)))}
+  s.n=[1,2,3,4].includes(d.n)?d.n:2;s.start=Math.min(999,Math.max(1,int(d.start,20)));s.first=Math.min(s.n-1,Math.max(-1,int(d.first,-1)));{const now=Date.now(),m=Math.min(now,int(d.run,int(d.t0,now)));s.el=Math.max(0,int(d.el,0));s.over=d.over===true;s.run=s.over||d.run===null?null:m;s.down=d.down===true;s.min=Math.min(999,Math.max(1,int(d.min,50)));s.low=Math.min(99,Math.max(1,int(d.low,5)));for(const k in s.adj)s.adj[k]=Math.min(100,Math.max(-100,int(d.adj?.[k],0)));for(const[k,t]of Object.entries(d.own||{}))if(/^u\d+$/.test(k)&&fixName(t)&&Object.keys(s.own).length<6)s.own[k]=fixName(t);for(const k in s.own)if(d.oic?.[k] in OIC)s.oic[k]=d.oic[k];for(const k of['bt','bs'])if([0,1,2].includes(d[k]))s[k]=d[k];if(Array.isArray(d.pc))s.pc=d.pc.slice(0,4).map(q=>q&&PCK.every(k=>k==='duo'?!q[k]||HEX.test(q[k]):HEX.test(q[k]))?Object.fromEntries(PCK.map(k=>[k,q[k]||''])):null);s.oid=Math.max(0,int(d.oid,0),...Object.keys(s.own).map(k=>+k.slice(1)))}
   s.ps=Array.from({length:s.n},(_,i)=>{const p=d.ps?.[i]||{},f=fresh(s.start);f.life=int(p.life,f.life);f.dmg=f.dmg.map((_,k)=>Math.max(0,int(p.dmg?.[k],0)));for(const k of[...Object.keys(f.c),...Object.keys(s.own)])f.c[k]=Math.max(0,int(p.c?.[k]??p[k],0));for(const k in f.f)f.f[k]=p.f?.[k]===true;
     f.a=Array.isArray(p.a)?[...new Set(p.a)].filter(k=>k in NUMS||k in s.own||k in FLAG||isDmg(k,i,s.n)).slice(0,15):[...Object.keys(NUMS).filter(k=>f.c[k]),...f.dmg.map((v,k)=>v&&isDmg('dmg'+k,i,s.n)?'dmg'+k:'').filter(Boolean)].slice(0,6);return f});
   if(d.v===3&&Array.isArray(d.hist))s.hist=d.hist.filter(h=>h&&Array.isArray(h.prev?.ps)&&h.prev.ps.every(p=>Array.isArray(p?.a))).slice(0,100);
@@ -351,7 +351,7 @@ function turn(i,deg,near=Math.round(deg/90)*90){
   const flip=el.classList.contains('side')!==odd;el.classList.toggle('side',odd);if(flip&&S.n===1)place(i);e.style.setProperty('--r',near+'deg');e.style.transform=`translate(-50%,-50%) rotate(${deg}deg) scale(${deg===near?1:f})`;
 }
 function settle(i,from,to){
-  const e=inn(i);if(from!==to)sfx('turn');e.classList.remove('mv');turn(i,from,to);S.dir[i]=to;navDir();save();
+  const e=inn(i);e.classList.remove('mv');turn(i,from,to);S.dir[i]=to;navDir();save();
   if(!still()&&from!==to){e.offsetWidth;e.classList.add('mv')}turn(i,to);draw();dial(D[i]);setTimeout(()=>{e.classList.remove('mv');if(S.dir[i]===to&&!turns.size){S.dir[i]=((to+180)%360+360)%360-180;turn(i,S.dir[i])}},still()?0:540);
 }
 const turns=new Map();
@@ -394,28 +394,6 @@ function draw(){
 }
 const clock=ms=>{const s=Math.floor(ms/1000),z=n=>String(n).padStart(2,'0'),m=Math.floor(s/60);return[m>=100?Math.floor(m/60)+':'+z(m%60)+':'+z(s%60):z(m)+':'+z(s%60),z(Math.floor(ms/10)%100)]};
 let csOn=false;
-/* 音:ファイルを使わず、その場で作って鳴らす */
-let ac;
-let out;
-const unlock=f=>{if(!f&&!S.opt.sfx&&!(S.opt.snd&&S.down))return;try{if(!ac){ac=new(self.AudioContext||self.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination)}out.gain.value=[.3,.65,1][S.vol];if(ac.state!=='running')ac.resume()?.catch?.(()=>{})}catch(_){}};
-// 操作の音:[波の形, 始まりの高さ, 終わりの高さ, 長さ, 大きさ, 遅れ]
-const T='triangle',N='sine',Q='square',SFX={
-  up:[[T,560,840,.07,.3]],dn:[[T,430,280,.09,.32]],up5:[[T,560,760,.06,.3],[T,760,1120,.08,.3,.055]],dn5:[[T,430,330,.06,.32],[T,320,210,.1,.32,.055]],
-  tick:[[Q,2100,1500,.012,.07]],zero:[[N,420,880,.16,.34],[N,1320,1320,.12,.16,.12]],on:[[N,660,660,.06,.26],[N,990,990,.1,.24,.06]],off:[[N,660,660,.06,.24],[N,440,440,.1,.24,.06]],
-  sel:[[N,900,1100,.045,.22]],uns:[[N,800,600,.05,.2]],ok:[[N,740,740,.06,.24],[N,1110,1110,.12,.24,.07]],tap:[[N,1000,820,.035,.17]],open:[[N,380,720,.1,.18]],close:[[N,680,340,.1,.16]],
-  turn:[[T,300,620,.13,.2]],roll:[[Q,900,500,.018,.06]],land:[[T,300,120,.14,.45],[N,1180,1180,.16,.18,.05]],start:[[N,520,520,.08,.28],[N,780,780,.16,.28,.09]],stop:[[N,780,780,.08,.26],[N,520,520,.14,.26,.09]],
-  end:[[T,660,660,.12,.3],[T,520,520,.12,.3,.14],[T,390,390,.32,.32,.28]],reset:[[N,300,900,.2,.26]],err:[[T,220,200,.09,.3],[T,200,180,.12,.3,.11]]};
-const heard={};let heardAt=0;
-function sfx(n){
-  if(!S.opt.sfx)return;unlock();if(!ac)return;const t=performance.now();if(t-(heard[n]||-99)<(n==='roll'?55:32))return;
-  if(ac.state!=='running'&&t-heardAt<600&&heardAt)return;heard[n]=heardAt=t; // 音の準備中に、たまった音がまとめて鳴らないようにする
-  const t0=ac.currentTime+.005;for(const[w,a,b,len,vol,late=0]of SFX[n]){const o=ac.createOscillator(),g=ac.createGain(),s=t0+late;o.type=w;o.frequency.setValueAtTime(a,s);o.frequency.exponentialRampToValueAtTime(b,s+len);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(vol,s+.004);g.gain.exponentialRampToValueAtTime(.0001,s+len+.03);o.connect(g).connect(out);o.start(s);o.stop(s+len+.05)}
-}
-// 専用の音がないボタンは、共通の軽い音を鳴らす
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!S||!b||b.disabled||b.id==='dim'||b.matches('[data-d],[data-ro],[data-al],.mid')||performance.now()-heardAt<70)return;sfx('tap')});
-function chime(end){
-  if(!ac)return;const t0=ac.currentTime+.04;(end?[[988,0],[740,.2],[988,.55],[740,.75],[988,1.1],[740,1.3]]:[[784,0],[1175,.2]]).forEach(([f,t])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(.5,t0+t+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+t+.5);o.connect(g).connect(out);o.start(t0+t);o.stop(t0+t+.55)});
-}
 let phase=null;
 const ready=()=>S.run===null&&!S.over&&S.el===0;
 // 表示する時間。カウントダウンは、0を過ぎると+で超えた分を出す。段階:0=ふつう、1=残りわずか、2=時間切れ
@@ -426,7 +404,7 @@ function shown(){
 function tick(){
   if(!$('.tm'))return;const[t,c,ph]=shown();$$('.tm').forEach(b=>{const e=b.firstChild;if(e.textContent!==t){e.textContent=t;b.classList.toggle('h',t.length>5)}if(S.opt.cs)e.nextSibling.textContent='.'+c});
   if(ph!==phase){const was=phase;phase=ph;$$('.tm').forEach(b=>{b.classList.toggle('soon',ph===1);b.classList.toggle('late',ph===2);if(was!==null&&ph>was&&!still())b.animate([{scale:'1'},{scale:'1.14'},{scale:'1'}],{duration:520,easing:'cubic-bezier(.34,1.4,.64,1)'})});state();
-    if(was!==null&&ph>was&&S.run!==null){if(S.opt.snd){unlock();chime(ph===2)}toast(ph===2?'時間切れです':`残り${S.min>5?5:1}分です`);if(S.opt.vib)try{navigator.vibrate?.(ph===2?[90,60,90,60,160]:[60,60,60])}catch(_){}}}
+    if(was!==null&&ph>was&&S.run!==null){toast(ph===2?'時間切れです':`残り${S.min>5?5:1}分です`);if(S.opt.vib)try{navigator.vibrate?.(ph===2?[90,60,90,60,160]:[60,60,60])}catch(_){}}}
   if(S.opt.cs&&S.run!==null&&!csOn){csOn=true;const f=()=>{if(!S.opt.cs||S.run===null){csOn=false;return}tick();requestAnimationFrame(f)};requestAnimationFrame(f)}
 }
 const state=()=>$$('.nr em').forEach(e=>e.textContent=S.over?'試合終了':ready()?'開始前':S.run===null?'停止中':phase===2?'時間切れ':'');
@@ -436,12 +414,12 @@ function clockUI(){ // 停止・終了など、時間の進み以外の表示
   p.classList.toggle('off',off);p.innerHTML=ln(off?'play':'pause');p.setAttribute('aria-label',S.over?'試合を再開':off?'時間をスタート':'時間をストップ');
   q.innerHTML=ln(k[0]);{const m=$('nav [data-a=limit]');m.classList.toggle('on',S.down);m.setAttribute('aria-pressed',S.down)}q.setAttribute('aria-label',{開始:'試合を開始',終了:'試合を終了',リセット:'同じ設定でリセット'}[k[1]]);state();tick();
 }
-function limit(){S.down=!S.down;phase=null;clockUI();save();sfx(S.down?'on':'off');toast(S.down?`制限時間モード ${S.min}分`:'経過時間モード')}
-function pause(){sfx(S.run===null?'start':'stop');if(S.run===null){S.run=Date.now();S.over=false}else{S.el=Math.max(1,elapsed());S.run=null}clockUI();save()}
+function limit(){S.down=!S.down;phase=null;clockUI();save();toast(S.down?`制限時間モード ${S.min}分`:'経過時間モード')}
+function pause(){if(S.run===null){S.run=Date.now();S.over=false}else{S.el=Math.max(1,elapsed());S.run=null}clockUI();save()}
 function finish(){ // 開始 → 終了 → リセット
-  if(S.over){newGame(S.n,S.start);sfx('reset');return toast('リセットしました')}
+  if(S.over){newGame(S.n,S.start);return toast('リセットしました')}
   if(ready()){pause();return toast('試合開始')}
-  log({note:'試合終了',path:clock(elapsed())[0],time:1,prev:snap()});S.el=Math.max(1,elapsed());S.run=null;S.over=true;clockUI();save();sfx('end');toast('試合終了 '+clock(S.el)[0]);
+  log({note:'試合終了',path:clock(elapsed())[0],time:1,prev:snap()});S.el=Math.max(1,elapsed());S.run=null;S.over=true;clockUI();save();toast('試合終了 '+clock(S.el)[0]);
 }
 setInterval(()=>S&&tick(),250);
 
@@ -462,7 +440,6 @@ function change(i,k,d,tok,solo){
     wave(i,p.life-was,tok?260:0);
     if(!tok){if(!still())$('.num b',el).animate([{transform:`translateY(${p.life>was?.1:-.1}em)`,opacity:.3},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'});spin(D[i],p.life)}
   }
-  sfx(tok?'tick':solo?'zero':(d>0?'up':'dn')+(Math.abs(d)>1?'5':''));
   if(S.opt.vib)try{navigator.vibrate?.(tok?6:Math.abs(d)>1?25:10)}catch(_){}
   tok?num(i):draw();if(k!=='life')bump(i,k,d);save();return true;
 }
@@ -476,10 +453,10 @@ function bump(i,k,d){
 function choose(i,k){ // 選んでいる間は、まだ反映しない
   const a=picking.get(i),max=S.n===1?15:small(i)?6:9,j=a.indexOf(k);
   if(j<0&&a.length>=max)return toast('この広さで並べられるのは'+max+'個までです。使わないものを外してください');
-  j<0?a.push(k):a.splice(j,1);sfx(j<0?'sel':'uns');const b=$(`[data-p="${i}"] [data-add="${k}"]`);b.classList.toggle('on',j<0);b.setAttribute('aria-pressed',j<0);
+  j<0?a.push(k):a.splice(j,1);const b=$(`[data-p="${i}"] [data-add="${k}"]`);b.classList.toggle('on',j<0);b.setAttribute('aria-pressed',j<0);
 }
 function applyPick(i){
-  const p=S.ps[i],was=items(p,i),a=picking.get(i),plus=a.filter(k=>!was.includes(k)),less=was.filter(k=>!a.includes(k));picking.delete(i);sfx('ok');
+  const p=S.ps[i],was=items(p,i),a=picking.get(i),plus=a.filter(k=>!was.includes(k)),less=was.filter(k=>!a.includes(k));picking.delete(i);
   if(plus.length||less.length){
     log({i,note:plus.length+less.length>1?'カウンター':label((plus[0]||less[0])),path:plus.length+less.length>1?[plus.length?plus.length+'個追加':'',less.length?less.length+'個外した':''].filter(Boolean).join('・'):plus.length?'追加':'外した',prev:snap()});
     for(const k of less){if(k in FLAG)p.f[k]=false;else if(k.startsWith('dmg'))p.dmg[k[3]]=0;else p.c[k]=0}
@@ -491,7 +468,7 @@ function applyPick(i){
 function flag(i,k){
   const p=S.ps[i],on=!p.f[k];log({i,note:label(k),path:on?'オン':'オフ',prev:snap()});
   if(on&&k!=='bls')S.ps.forEach(q=>q.f[k]=false);p.f[k]=on;if(!p.a.includes(k))p.a.push(k);
-  if(S.opt.vib)try{navigator.vibrate?.(on?20:8)}catch(_){}draw();bump(i,k,on?1:-1);sfx(on?'on':'off');save();
+  if(S.opt.vib)try{navigator.vibrate?.(on?20:8)}catch(_){}draw();bump(i,k,on?1:-1);save();
 }
 function reset(i){
   const e=$(`[data-p="${i}"] .num b`);change(i,'life',S.start-S.ps[i].life,0,1);
@@ -548,7 +525,7 @@ const taps=[],holds=new Map(),drags=new Map(),sorts=new Map();let sorted=0;
 /* カウンターの並べ替え:なぞると持ち上がり、ほかのカウンターが滑って場所を空ける */
 function lift(h){
   const box=h.tile.parentElement,a=(rot+dirOf(h.i))*Math.PI/180;h.drag=true;clearTimeout(h.t);h.b?.classList.remove('hold');
-  h.els=[...box.children].sort((x,y)=>(+x.style.order||0)-(+y.style.order||0));h.els.forEach((e,j)=>e.style.order=j);h.c=Math.cos(a);h.s=Math.sin(a);h.ox=h.tile.offsetLeft;h.oy=h.tile.offsetTop;h.tile.classList.add('lift');sfx('sel');if(S.opt.vib)try{navigator.vibrate?.(15)}catch(_){}
+  h.els=[...box.children].sort((x,y)=>(+x.style.order||0)-(+y.style.order||0));h.els.forEach((e,j)=>e.style.order=j);h.c=Math.cos(a);h.s=Math.sin(a);h.ox=h.tile.offsetLeft;h.oy=h.tile.offsetTop;h.tile.classList.add('lift');if(S.opt.vib)try{navigator.vibrate?.(15)}catch(_){}
 }
 function carry(h,e){
   const t=h.tile,dx=e.clientX-h.x,dy=e.clientY-h.y,X=h.ox+dx*h.c+dy*h.s,Y=h.oy-dx*h.s+dy*h.c,cx=X+t.offsetWidth/2,cy=Y+t.offsetHeight/2;
@@ -558,16 +535,15 @@ function carry(h,e){
   h.tf=`translate(${X-t.offsetLeft}px,${Y-t.offsetTop}px) scale(1.06)`;t.style.transform=h.tf;
 }
 function drop(h){
-  const t=h.tile,k=h.els.map(e=>e.dataset.s);sorted=performance.now();t.style.transform='';t.classList.remove('lift');sfx('uns');if(!still())t.animate([{transform:h.tf||'none'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.34,1.4,.64,1)'});
+  const t=h.tile,k=h.els.map(e=>e.dataset.s);sorted=performance.now();t.style.transform='';t.classList.remove('lift');if(!still())t.animate([{transform:h.tf||'none'},{transform:'none'}],{duration:280,easing:'cubic-bezier(.34,1.4,.64,1)'});
   const p=S.ps[h.i];p.a=[...k,...p.a.filter(x=>!k.includes(x))];t.parentElement.dataset.key=keyOf(k)+t.parentElement.dataset.sz;save();
 }
 const end=e=>{if(al&&al.id===e.pointerId)return alEnd(e);const id=e.pointerId,q=sorts.get(id);if(q){sorts.delete(id);clearTimeout(q.t);clearInterval(q.r);q.b?.classList.remove('hold');if(q.drag)drop(q);else if(e.type==='pointerup'){if(q.b){if(!q.used)change(q.i,q.b.dataset.k,+q.b.dataset.d)}else if(q.tile.dataset.s in FLAG)flag(q.i,q.tile.dataset.s)}return}
   const h=holds.get(id);if(h){clearTimeout(h.t);clearInterval(h.r);h.b.classList.remove('hold');holds.delete(id)}
   const g=drags.get(id);if(g){drags.delete(id);const d=D[g.i];if(d&&d.mode==='drag'){if(!g.moved){d.mode='';if(e.type==='pointerup'&&!g.stop&&performance.now()-g.t0<600)tapDial(g);else spin(d,S.ps[g.i].life);return}const quiet=performance.now()-g.t>90;d.vel=quiet||still()?0:Math.max(-HEAVY[S.wt].v,Math.min(HEAVY[S.wt].v,g.v));d.mode=Math.abs(d.vel)>.004?'fling':'to';d.to=S.ps[g.i].life;if(still()){d.pos=d.to;d.mode='';dial(d)}else run()}}
   const r=turns.get(id);if(r){turns.delete(id);if(r.moved)settle(r.i,r.now,Math.round(r.now/90)*90);else settle(r.i,r.base,r.base+90)}};
-addEventListener('pointerup',()=>S&&unlock());
 addEventListener('pointerdown',e=>{
-  wake();unlock();if(e.button)return;const T=e.target.closest?.bind(e.target);if(!T)return;
+  wake();if(e.button)return;const T=e.target.closest?.bind(e.target);if(!T)return;
   const ab=T('[data-al]');if(ab){if(al)return;try{ab.setPointerCapture(e.pointerId)}catch(_){}al={id:e.pointerId,b:ab,x:e.clientX,y:e.clientY,d:null,r:0};ab.classList.add('on');return}
   const z=T('[data-z]');if(z){const i=+z.dataset.z,t=performance.now(),o=taps[i];if(o&&t-o.t<380&&Math.hypot(e.clientX-o.x,e.clientY-o.y)<44){taps[i]=null;reset(i)}else taps[i]={t,x:e.clientX,y:e.clientY};return}
   const ro=T('[data-ro]');if(ro){const i=+ro.dataset.ro;if([...turns.values()].some(x=>x.i===i))return;const q=$(`[data-p="${i}"]`).getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2;try{ro.setPointerCapture(e.pointerId)}catch(_){}
@@ -617,17 +593,17 @@ function dice(kind,pi){ // pi:押した人。その人の向きに合わせて�
   if(S.pc[pi]){const q=palOf(pi),b=q['p'+pi];for(const[k,v]of Object.entries({face0:b,fg0:see(q.num,b,3),acc:q.acc}))d.style.setProperty('--'+k,v)}
   st.append(d);const bs=$$('.die b',d),cur=res.map(()=>-1),put1=(j,v)=>{if(cur[j]===v)return;cur[j]=v;if(one)bs[j].innerHTML=map(v);else bs[j].textContent=kind==='coin'?['表','裏'][v]:v+1};bs.forEach(b=>b.className=kind==='coin'?'c':one?'t':faces>99?'d3':'');
   d.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),c=e.target.closest('[data-cnt]');if(k)return dice(k.dataset.k,pi);if(c){S.cnt=+c.dataset.cnt;return dice(kind,pi)}dn++;cancelAnimationFrame(raf);if(!d._done)fin();if(still())d.remove();else{d.classList.add('bye');setTimeout(()=>d.remove(),260)}});
-  const fin=()=>{if(d._done)return;d._done=1;sfx('land');res.forEach((v,j)=>{put1(j,v);bs[j].classList.add('end')});if(N>1){const u=res.filter(v=>v===0).length;$('.dt b',d).textContent=kind==='coin'?`表${u} 裏${N-u}`:'合計 '+res.reduce((a,v)=>a+v+1,0)}if(S.opt.vib)try{navigator.vibrate?.(30)}catch(_){}
+  const fin=()=>{if(d._done)return;d._done=1;res.forEach((v,j)=>{put1(j,v);bs[j].classList.add('end')});if(N>1){const u=res.filter(v=>v===0).length;$('.dt b',d).textContent=kind==='coin'?`表${u} 裏${N-u}`:'合計 '+res.reduce((a,v)=>a+v+1,0)}if(S.opt.vib)try{navigator.vibrate?.(30)}catch(_){}
     if(one){const w=res[0];log({i:w,note:'先攻',path:'決定',prev:snap()});S.first=w;draw();save();const q=$(`[data-p="${w}"] .beam`);q.classList.remove('go');q.offsetWidth;q.classList.add('go')}};
   if(still())return fin();
   const ms=kind==='coin'||one?1480:1350,t0=performance.now();let lastT=0;
-  const step=t=>{if(my!==dn)return;if(t-t0>=ms)return fin();if(t-lastT>=(n<5?55:28)){lastT=t;sfx('roll');res.forEach((_,j)=>{let v;do v=Math.floor(Math.random()*n);while(v===cur[j]&&n>1);put1(j,v)})}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+  const step=t=>{if(my!==dn)return;if(t-t0>=ms)return fin();if(t-lastT>=(n<5?55:28)){lastT=t;res.forEach((_,j)=>{let v;do v=Math.floor(Math.random()*n);while(v===cur[j]&&n>1);put1(j,v)})}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
 }
 
 /* 下から出る画面 */
 let back,pend;
-function open(k){if(k==='color')ui.part='';const was=$('#stage').classList.contains('open');if(!was)back=document.activeElement;ui.sheet=k;if(!was)sfx('open');if(!was||k==='menu')pend={n:S.n,start:S.start};sheet();$('#sheet').scrollTop=0;$('#stage').classList.add('open');$('#app').inert=true;if(k==='menu')setTimeout(fps,500);setTimeout(()=>$('#sheet').focus({preventScroll:true}),50)}
-function close(){if($('#stage').classList.contains('open')&&S.seen===VER)sfx('close');$('#stage').classList.remove('open');$('#app').inert=false;if(S.seen!==VER){S.seen=VER;save()}back?.focus?.({preventScroll:true})}
+function open(k){if(k==='color')ui.part='';const was=$('#stage').classList.contains('open');if(!was)back=document.activeElement;ui.sheet=k;if(!was||k==='menu')pend={n:S.n,start:S.start};sheet();$('#sheet').scrollTop=0;$('#stage').classList.add('open');$('#app').inert=true;if(k==='menu')setTimeout(fps,500);setTimeout(()=>$('#sheet').focus({preventScroll:true}),50)}
+function close(){$('#stage').classList.remove('open');$('#app').inert=false;if(S.seen!==VER){S.seen=VER;save()}back?.focus?.({preventScroll:true})}
 const head=t=>`<div class="head"><h2 id="ttl">${t}</h2><button data-x="close" aria-label="閉じる">${ln('x')}</button></div>`;
 const sw=(k,t,s='',off)=>`<button class="sw" role="switch" data-opt="${k}" aria-checked="${S.opt[k]&&!off}"${off?' disabled':''}><span>${t}${s?`<small>${s}</small>`:''}</span><i></i></button>`;
 const seg=(key,a,cur)=>`<div class="g">${a.map(([v,t])=>`<button class="o" data-${key}="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
@@ -642,7 +618,6 @@ function sheet(){
     <button class="o go" style="margin-top:14px" data-x="new">この設定で新しい対戦</button>
     <h3>時間</h3>${seg('down',[[0,'経過時間'],[1,'制限時間']],+S.down)}
     <h3>制限時間の長さ</h3><div class="g lf">${[[30,'短め'],[40,'公式の最短'],[50,'公式大会'],[90,'準決勝など']].map(([v,t])=>`<button class="o" data-min="${v}" aria-pressed="${S.min===v}"><em>${v}</em><small>${t}</small></button>`).join('')}</div><div class="stp"><button class="o" data-ms="-1" aria-label="1分減らす">${ln('minus')}</button><input class="f" id="tmv" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="制限時間(分)" value="${S.min}"><button class="o" data-ms="1" aria-label="1分増やす">${ln('plus')}</button></div><p class="hint">時計のボタンを押すと、この長さから減っていきます。${S.min>5?'残り5分':'残り1分'}で枠の色が変わり、0を過ぎると超えた時間を+で出します。</p>${sw('cs','1/100秒まで表示')}
-    <h3>サウンド</h3>${sw('sfx','操作の音')}${sw('snd','残り時間を音で知らせる','残り5分と時間切れ')}<div style="margin-top:10px">${seg('vol',[[0,'小'],[1,'中'],[2,'大']],S.vol)}</div><button class="o" style="width:100%;margin-top:8px" data-x="chime">お知らせの音を試す</button><p class="hint">消音モードや音量0のときは鳴りません。</p>
     <h3>画面の向き</h3>${seg('ori',[['port','縦'],['land','横']],S.ori)}<button class="o" style="width:100%;margin-top:8px" data-x="dirs">エリアの向きを最初に戻す</button>
     <h3>記録</h3><button class="o" style="width:100%" data-x="hist">履歴と取り消し</button>
     <h3>見た目</h3><button class="o go" style="margin:0" data-x="color">アプリの色を変える</button><h3>数字の書体</h3><div class="fo">${Object.entries(FONT).map(([x,t])=>`<button class="o" data-font="${x}" aria-pressed="${S.font===x}"><em style="font-family:N-${x}">20</em><small>${t}</small></button>`).join('')}</div>${sw('anim','アニメーション')}${sw('dots','点の背景')}${sw('slider','ダイヤル')}
@@ -685,7 +660,7 @@ const setStart=v=>{v=int(v,0);if(v<1||v>999){toast('初期ライフは1〜999で
 const setLow=v=>{v=int(v,0);if(v<1||v>99)toast('1〜99で決めてください');else{S.low=v;draw();save()}redo()};
 function makeOwn(t){
   t=fixName(t);if(!t)return toast('カウンターの名前を入れてください');if([...Object.values(S.own),...Object.values(NUMS),...Object.values(FLAG)].includes(t))return toast('「'+t+'」はもうあります');if(Object.keys(S.own).length>=6)return toast('作れるのは6個までです。使わないものを消してください');
-  const k='u'+ ++S.oid,i=ui.for;S.own[k]=t;if(ui.nic)S.oic[k]=ui.nic;ui.nic=ui.nm='';ui.ict='';sfx('ok');S.ps.forEach(p=>p.c[k]=0);save();
+  const k='u'+ ++S.oid,i=ui.for;S.own[k]=t;if(ui.nic)S.oic[k]=ui.nic;ui.nic=ui.nm='';ui.ict='';S.ps.forEach(p=>p.c[k]=0);save();
   if(i>=0&&picking.has(i)){close();draw();choose(i,k);const b=$(`[data-p="${i}"] [data-add="${k}"]`);b?.scrollIntoView({block:'nearest'})}else{draw();redo()}toast('「'+t+'」を作りました');
 }
 const setMin=v=>{v=int(v,0);if(v<1||v>999)toast('制限時間は1〜999分で決めてください');else{S.min=v;phase=null;clockUI();save()}redo()};
@@ -699,13 +674,11 @@ $('#sheet').addEventListener('click',e=>{
   else if(o.n||o.life){if(o.n){pend.n=+o.n;pend.start=pend.n>2?40:pend.start===40&&S.start!==40?20:pend.start}else pend.start=S.start=+o.life;save();$('#stv').value=pend.start;$$('#sheet [data-n]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===pend.n));$$('#sheet [data-life]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.life===pend.start))}
   else if(o.down){S.down=o.down==='1';phase=null;clockUI();save();redo()}
   else if(o.min||o.ms)setMin(o.min?+o.min:S.min+ +o.ms);
-  else if(o.x==='chime'){heardAt=performance.now();unlock(1);setTimeout(()=>{chime(false);setTimeout(()=>chime(true),1100)},60)}
-  else if(o.vol){S.vol=+o.vol;save();redo();sfx('up5')}
   else if(o.bt){S.bt=+o.bt;colors();save();redo()}
   else if(o.bs){S.bs=+o.bs;colors();save();redo()}
   else if(o.cw){ui.cw=+o.cw;redo()}
   else if(o.x==='pc0'){S.pc[ui.cw]=null;colors();save();redo()}
-  else if(o.ic!=null){if(ui.ict){o.ic?S.oic[ui.ict]=o.ic:delete S.oic[ui.ict];$$('.secs').forEach(x=>x.dataset.key='');draw();save();redo()}else{ui.nic=o.ic;$$('.icg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}sfx('sel')}
+  else if(o.ic!=null){if(ui.ict){o.ic?S.oic[ui.ict]=o.ic:delete S.oic[ui.ict];$$('.secs').forEach(x=>x.dataset.key='');draw();save();redo()}else{ui.nic=o.ic;$$('.icg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}}
   else if(o.oic){ui.ict=ui.ict===o.oic?'':o.oic;redo()}
   else if(o.lw)setLow(S.low+ +o.lw);
   else if(o.x==='adj0'){S.adj={l:0,s:0};colors();save();redo()}
@@ -720,7 +693,7 @@ $('#sheet').addEventListener('click',e=>{
   else if(o.cn){S.cnt=+o.cn;save();redo()}
   else if(o.faces){S.faces=+o.faces;save();redo()}
   else if(o.show){S.show[o.show]=!S.show[o.show];b.setAttribute('aria-pressed',S.show[o.show]);build();save()}
-  else if(o.opt){S.opt[o.opt]=!S.opt[o.opt];b.setAttribute('aria-checked',S.opt[o.opt]);sfx(S.opt[o.opt]?'on':'off');colors();draw();if(o.opt==='cs')clockUI();if(o.opt==='low')redo();save();if(o.opt==='wake')S.opt.wake?wake():lock?.release()}
+  else if(o.opt){S.opt[o.opt]=!S.opt[o.opt];b.setAttribute('aria-checked',S.opt[o.opt]);colors();draw();if(o.opt==='cs')clockUI();if(o.opt==='low')redo();save();if(o.opt==='wake')S.opt.wake?wake():lock?.release()}
   else if(o.part){ui.part=o.part;redo()}
   else if(o.sw!=null){S.col[ui.part]=o.sw;if(/^p\d$/.test(ui.part))S.pc[+ui.part[1]]=null;colors();save();redo()}
   else if(o.pal){{const c=fixPal((o.own?S.pals:PRE)[o.pal]);if(ui.cw>=0)S.pc[ui.cw]=pcOf(c,ui.cw);else{S.col=c;S.pc=[];S.adj={l:0,s:0}}}colors();save();redo()}
