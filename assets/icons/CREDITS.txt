@@ -1,0 +1,8 @@
+カウンターとダイスのアイコンは game-icons.net のものです。
+作者: Lorc、Delapouite ほか / ライセンス: CC BY 3.0
+https://game-icons.net  https://creativecommons.org/licenses/by/3.0/
+
+毒 poison-bottle / エネルギー electric / 経験 star-medal / RAD radioactive / チケット ticket
+統率者税 crown-coin / ストーム lightning-storm / 指輪の誘惑 ring / 速度 speedometer
+統治者 crown / イニシアチブ dungeon-gate / 都市の承認 modern-city / 統率者ダメージ crossed-swords
+ダイス perspective-dice-six-faces-random
