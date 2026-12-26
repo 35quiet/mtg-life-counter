@@ -49,8 +49,8 @@ svg{display:block}.ln{fill:none;stroke:currentColor;stroke-width:1.75;stroke-lin
 .tb{position:absolute;top:9px;width:46px;height:46px;border-radius:16px;border:1px solid var(--line);background:var(--ab);color:var(--abf);display:grid;place-items:center}
 .tb svg{width:21px;height:21px}.tb.ro{left:9px;touch-action:none;cursor:grab}.tb.cb{right:9px}.tb.di{right:61px}.tb.di .ic{width:25px;height:25px}
 /* 上の真ん中に時間。そのすぐ下に先攻・敗北・停止中を出す */
-.tm{position:absolute;left:0;right:0;top:9px;text-align:center;pointer-events:none;font:600 23px/26px var(--num);font-variant-numeric:tabular-nums;color:var(--fg);white-space:nowrap}.tm small{font-size:.62em}.tm.h,.tm.ms{font-size:20px}.tm.h.ms{font-size:17px}.tm.off{color:var(--ac)}
-.nr{position:absolute;left:0;right:0;top:37px;height:18px;display:flex;justify-content:center;gap:8px;pointer-events:none;line-height:18px;font-size:12px;white-space:nowrap}.nr em{font-style:normal;font-weight:700;color:var(--ac)}
+.tm{position:absolute;left:calc(50% - 47px);width:94px;top:9px;height:46px;border-radius:16px;border:1px solid var(--line);background:var(--ab);color:var(--abf);display:flex;align-items:center;justify-content:center;pointer-events:none;font:600 23px/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .25s,border-color .25s}.tm small{font-size:.62em;align-self:center;padding-top:.36em}.tm.h,.tm.ms{font-size:21px}.tm.h.ms{font-size:18px}.tm.off{color:var(--ac);border-color:var(--ac)}
+.nr{position:absolute;left:0;right:0;top:58px;height:18px;display:flex;justify-content:center;gap:8px;pointer-events:none;line-height:18px;font-size:12px;white-space:nowrap}.nr em{font-style:normal;font-weight:700;color:var(--ac)}
 .note{color:var(--sb)}.note:empty,.nr em:empty{display:none}.note.ng{padding:0 9px;border-radius:99px;background:#C9363B;color:#fff;font-weight:700}
 .delta{position:absolute;left:64px;top:18px;pointer-events:none;font:600 27px/28px var(--num);opacity:0;transition:opacity .3s}.delta.v{opacity:1}.delta.u{color:var(--uc)}.delta.d{color:var(--dc)}
 .mn{position:absolute;inset:0}
@@ -89,18 +89,19 @@ svg{display:block}.ln{fill:none;stroke:currentColor;stroke-width:1.75;stroke-lin
 .pg button.on{background:var(--ac);border-color:transparent;color:var(--ai)}.pg .on small{color:var(--ai)}
 .px{flex:none;width:44px;border-radius:13px;background:var(--fg);color:var(--face);display:grid;place-items:center}.px svg{width:20px;height:20px}.px.no{background:none;border:1px solid var(--line);color:var(--sb)}.px.ok{font:700 14px/1.2 var(--jp);background:var(--ac);color:var(--ai)}.pxs{flex:none;display:flex;flex-direction:column;gap:6px}.pxs .px{flex:1;width:56px}
 .in{--sh:44px}
-@container (min-height:231px){.nw{top:46px}}@container (min-height:320px){.nw{top:52px}}
-@container (max-height:230px){.tb{width:38px;height:38px;top:6px;border-radius:13px}.tb.ro{left:7px}.tb.cb{right:7px}.tb.di{right:50px}.tb svg{width:19px;height:19px}.tb.di .ic{width:21px;height:21px}.nr{left:51px;right:auto;top:6px;font-size:11px}.nr em{display:none}.delta{left:51px;top:24px;font-size:20px;line-height:22px}.tm{top:4px;font-size:16px!important;line-height:18px}.nw{top:12px}.num.d3{font-size:min(84cqh,28cqw)}.secs.c3 .s .ic:has(+.map){display:none}.secs{gap:4px}.why{display:none}}
-@container (max-height:125px){.tm{top:1px;font-size:13px!important;line-height:15px}.mid{left:calc(50% - 72px);right:calc(50% - 72px)}.sg{width:62px}.sg svg{width:34px;height:34px}.sg.mi{left:calc(50% - 134px)}.sg.pl{right:calc(50% - 134px)}}
+@container (min-height:231px){.nw{top:68px}}
+@container (max-height:230px){.tb{width:38px;height:38px;top:6px;border-radius:13px}.tb.ro{left:7px}.tb.cb{right:7px}.tb.di{right:50px}.tb svg{width:19px;height:19px}.tb.di .ic{width:21px;height:21px}.nr{left:51px;right:auto;top:6px;font-size:11px}.nr em{display:none}.delta{left:51px;top:24px;font-size:20px;line-height:22px}.tm{top:6px;height:25px;border-radius:10px;font-size:17px!important}.tm.h.ms{font-size:16px!important}.nw{top:33px}.num.d3{font-size:min(84cqh,28cqw)}.secs.c3 .s .ic:has(+.map){display:none}.secs{gap:4px}.why{display:none}}
+@container (max-height:160px){.bar{height:38px;bottom:6px}.nw{bottom:46px}}
+@container (max-height:125px){.mid{left:calc(50% - 72px);right:calc(50% - 72px)}.sg{width:62px}.sg svg{width:34px;height:34px}.sg.mi{left:calc(50% - 134px)}.sg.pl{right:calc(50% - 134px)}}
 @container (max-height:96px) and (min-width:301px){.mid{left:calc(50% - 54px);right:calc(50% - 54px)}.sg{width:48px}.sg svg{width:27px;height:27px}.sg.mi{left:calc(50% - 102px)}.sg.pl{right:calc(50% - 102px)}}
 @container (max-height:125px) and (max-width:300px){.mid{left:calc(50% - 42px);right:calc(50% - 42px)}.sg{width:44px}.sg svg{width:24px;height:24px}.sg.mi{left:calc(50% - 86px)}.sg.pl{right:calc(50% - 86px)}}
 @container (min-height:500px){.pick{justify-content:center}.pick .pg{flex:0 1 470px}}
 @container (min-height:260px){.pick{inset:12px;flex-direction:column}.pg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pg .ic,.pg .map{width:26px;height:26px}.pg small{font-size:11px;line-height:14px}.pxs{flex-direction:row}.pxs .px{height:46px;width:auto}.pxs .no{flex:0 0 64px}}
-@container (max-width:300px){.pg small{display:none}.tb{width:38px;height:38px;border-radius:13px}.tb svg{width:18px;height:18px}.bar{gap:5px}.bar button{width:42px}.pg{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.tb.di{right:52px}.tb.di .ic{width:21px;height:21px}.tm{top:51px;font-size:18px!important}.nr{left:0;right:0;top:75px}.nw{top:80px}.delta{left:51px;top:18px;font-size:19px;line-height:20px}.secs{gap:3px}.num{font-size:min(104cqh,40cqw)!important}.num.d3{font-size:min(100cqh,30cqw)!important}}
+@container (max-width:300px){.pg small{display:none}.tb{width:38px;height:38px;border-radius:13px}.tb svg{width:18px;height:18px}.bar{gap:5px}.bar button{width:42px}.pg{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.tb.di .ic{width:20px;height:20px}.tb{width:34px;height:36px;top:6px;border-radius:12px}.tb.ro{left:6px}.tb.cb{right:6px}.tb.di{right:43px}.tm{left:43px;right:80px;width:auto;top:6px;height:36px;border-radius:12px;font-size:19px!important}.tm.h,.tm.ms{font-size:16px!important}.tm.h.ms{font-size:12.5px!important}.nr{left:0;right:0;top:46px}.nw{top:64px}.delta{left:9px;top:45px;font-size:19px;line-height:20px}.secs{gap:3px}.num{font-size:min(104cqh,40cqw)!important}.num.d3{font-size:min(100cqh,30cqw)!important}}
 nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}nav>:first-child{justify-self:start}nav>:last-child{justify-self:end}
 .land nav{grid-template:1fr auto 1fr/1fr;justify-items:center}.land nav>*{justify-self:center!important}.land nav>:first-child{align-self:start}.land nav>:last-child{align-self:end}
 nav button{flex:none;width:52px;height:52px;border-radius:50%;background:var(--btn);color:var(--bi);border:1px solid color-mix(in srgb,var(--bi) 22%,var(--btn));display:grid;place-items:center}
-nav .ln{width:21px;height:21px}nav .ic{width:27px;height:27px}
+nav svg{transform:rotate(var(--nr,0deg));transition:transform .5s var(--spring)}nav .ln{width:21px;height:21px}nav .ic{width:27px;height:27px}
 nav button:disabled{opacity:.5}
 /* 真ん中は時間のスタート・ストップ。止まっている間は色が付く */
 nav .pp{width:132px;border-radius:26px;transition:transform .25s var(--spring),background .25s,color .25s}nav .pp .ln{width:24px;height:24px}nav .pp.off{background:var(--acc);color:var(--ai0);border-color:transparent}
@@ -173,8 +174,8 @@ input[type=color]{width:52px;height:36px;padding:0;border:1px solid var(--bord);
 
 <script>
 {
-const VER='2.5';
-const NEWS=[['2.5',['ライフの数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで自由に決められます','統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります','カウンターをいくつでも選んで、OKでまとめて追加できます','時間を、それぞれのエリアの上の真ん中に表示','画面の真ん中は、時間のスタート・ストップのボタンに','ダイスのボタンを各エリアへ。押した人の向きで結果が出ます']],['2.4',['ダイヤルの目盛りや数字を押すと、そこが真ん中に来ます','ダイヤルの重さを3段階で選べます','ダイスを6個まで同時に振れます','時間の一時停止と、試合終了ボタン','時間を1/100秒まで出せます','数字の書体を8種類から選べます','カウンターがダイヤルの下に並ぶ形に変更']],['2.3',['ダイヤルの数字を、今のライフと同じ数字に変更','経過時間を真ん中に配置','+と−を大きくし、位置を固定','1人用も、カウンターをボタンから追加する形に','カウンターのアイコンと数字を大きく','数字の上下タップ、「開始から」の表示、履歴ボタンをなくしました(履歴はメニューの中)']],['2.2',['ダイヤルに数字を追加(開始ライフが0、右が+、10ごと)','数字の右に+、左に−のボタン。上下のタップもそのまま使えます','カウンターをなぞって並べ替え','カウンターを1つ選ぶと、自動で元の画面に戻ります','カウンターにも動きと色の広がり','ダイスはでたらめな数字が高速で入れ替わります。枠は動きません','パーツごと・カウンターごとに、並んだ色から選べます']],['2.1',['スライダーを、どこまでも回せるダイヤルに変更','エリアを回すボタン(押すと時計回り、なぞると自由に回転)','追加したカウンターがダイヤルの上に並びます','数字の上半分で増え、下半分で減ります','増えると緑、減ると赤が広がります','描画を最大120fpsに','傾き検知・プレイヤー名・「戻す」ボタンをなくしました']],['2.0',['1人用と3人対戦を追加(最大4人)','スライダーと±5ボタン','経過時間の表示(押すと上下が逆になります)','ふわっと出るダイス。タップで消えます','カウンターを12種類に増やし、アイコンを付けました','縦向き・横向きの切り替え','パーツごとの配色と、アニメーションのオン・オフ','グラフとターンの表示はなくしました']],['1.0',['2人対戦と4人の統率者戦','履歴と「戻す」、続きから再開']]];
+const VER='2.6';
+const NEWS=[['2.6',['時間にも、ボタンと同じ枠を付けました','時間はどの向き・人数でも、エリアの上の端に、ほかのボタンと並んで出ます','全員が同じ向きになると、真ん中のボタンの絵もその向きに回ります']],['2.5',['ライフの数字の真ん中をすばやく2回押すと、初期ライフに戻ります。値はメニューで自由に決められます','統治者・イニシアチブ・都市の承認は、並べたあとに押すとオン・オフが切り替わります','カウンターをいくつでも選んで、OKでまとめて追加できます','時間を、それぞれのエリアの上の真ん中に表示','画面の真ん中は、時間のスタート・ストップのボタンに','ダイスのボタンを各エリアへ。押した人の向きで結果が出ます']],['2.4',['ダイヤルの目盛りや数字を押すと、そこが真ん中に来ます','ダイヤルの重さを3段階で選べます','ダイスを6個まで同時に振れます','時間の一時停止と、試合終了ボタン','時間を1/100秒まで出せます','数字の書体を8種類から選べます','カウンターがダイヤルの下に並ぶ形に変更']],['2.3',['ダイヤルの数字を、今のライフと同じ数字に変更','経過時間を真ん中に配置','+と−を大きくし、位置を固定','1人用も、カウンターをボタンから追加する形に','カウンターのアイコンと数字を大きく','数字の上下タップ、「開始から」の表示、履歴ボタンをなくしました(履歴はメニューの中)']],['2.2',['ダイヤルに数字を追加(開始ライフが0、右が+、10ごと)','数字の右に+、左に−のボタン。上下のタップもそのまま使えます','カウンターをなぞって並べ替え','カウンターを1つ選ぶと、自動で元の画面に戻ります','カウンターにも動きと色の広がり','ダイスはでたらめな数字が高速で入れ替わります。枠は動きません','パーツごと・カウンターごとに、並んだ色から選べます']],['2.1',['スライダーを、どこまでも回せるダイヤルに変更','エリアを回すボタン(押すと時計回り、なぞると自由に回転)','追加したカウンターがダイヤルの上に並びます','数字の上半分で増え、下半分で減ります','増えると緑、減ると赤が広がります','描画を最大120fpsに','傾き検知・プレイヤー名・「戻す」ボタンをなくしました']],['2.0',['1人用と3人対戦を追加(最大4人)','スライダーと±5ボタン','経過時間の表示(押すと上下が逆になります)','ふわっと出るダイス。タップで消えます','カウンターを12種類に増やし、アイコンを付けました','縦向き・横向きの切り替え','パーツごとの配色と、アニメーションのオン・オフ','グラフとターンの表示はなくしました']],['1.0',['2人対戦と4人の統率者戦','履歴と「戻す」、続きから再開']]];
 const KEY='mtg-life',ERR='mtg-life-err';
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -278,9 +279,12 @@ function build(){
   <div class="bar"><button class="b" data-i="${i}" data-k="life" data-d="-5" aria-label="ライフを5減らす">−5</button><div class="rul" data-r="${i}" role="slider" tabindex="0" aria-label="ライフのダイヤル" aria-valuemin="-99" aria-valuemax="9999"><canvas></canvas></div><button class="b" data-i="${i}" data-k="life" data-d="5" aria-label="ライフを5増やす">+5</button></div></div><div class="secs"></div></div><div class="pick" hidden></div></div></section>`).join('')
   +`<nav aria-label="対戦の操作"><button class="b" data-a="finish"></button><button class="b pp" data-a="pause"></button><button class="b" data-a="menu" aria-label="メニュー">${ln('menu')}</button></nav>`;
   D=S.ps.map((p,i)=>({i,pos:p.life,vel:0,mode:'',cv:$(`[data-r="${i}"] canvas`)}));
-  S.ps.forEach((_,i)=>turn(i,dirOf(i)));colors();draw();clockUI();
+  S.ps.forEach((_,i)=>turn(i,dirOf(i)));navDir();colors();draw();clockUI();
 }
 
+/* 全員が同じ向きなら、真ん中のボタンの絵もその向きへ。そろっていなければ元の向き */
+let navR=0;
+function navDir(){const a=S.ps.map((_,i)=>((dirOf(i)%360)+360)%360),t=a.every(x=>x===a[0])?a[0]:0;navR+=((t-navR)%360+540)%360-180;$('nav')?.style.setProperty('--nr',navR+'deg')}
 /* エリアの回転 */
 const inn=i=>$(`[data-p="${i}"] .in`);
 function turn(i,deg,near=Math.round(deg/90)*90){
@@ -288,7 +292,7 @@ function turn(i,deg,near=Math.round(deg/90)*90){
   const flip=el.classList.contains('side')!==odd;el.classList.toggle('side',odd);if(flip&&S.n===1)place(i);e.style.setProperty('--r',near+'deg');e.style.transform=`translate(-50%,-50%) rotate(${deg}deg) scale(${deg===near?1:f})`;
 }
 function settle(i,from,to){
-  const e=inn(i);e.classList.remove('mv');turn(i,from,to);S.dir[i]=to;save();
+  const e=inn(i);e.classList.remove('mv');turn(i,from,to);S.dir[i]=to;navDir();save();
   if(!still()&&from!==to){e.offsetWidth;e.classList.add('mv')}turn(i,to);draw();dial(D[i]);setTimeout(()=>{e.classList.remove('mv');if(S.dir[i]===to&&!turns.size){S.dir[i]=((to+180)%360+360)%360-180;turn(i,S.dir[i])}},still()?0:540);
 }
 const turns=new Map();

@@ -26,7 +26,7 @@ with sync_playwright() as p:
         for k in ks:g.tap(f'[data-p="{i}"] [data-add={k}]')
         g.tap(f'[data-p="{i}"] [data-ok]');g.wait_for_timeout(400)
     def over(): # ボタン・時間・表示どうしの重なり
-        return g.evaluate("""[...document.querySelectorAll('.p')].map(p=>{const R=e=>{const q=document.createRange();q.selectNodeContents(e);if(e.matches('.sg'))return e.firstChild.getBoundingClientRect();if(e.matches('.num span')){const r=q.getBoundingClientRect(),od=(D=>D)(getComputedStyle(p.querySelector('.in')).getPropertyValue('--r')),v=parseFloat(od)%180===0,k=.14,w=v?0:r.width*k,h=v?r.height*k:0;return new DOMRect(r.x+w,r.y+h,r.width-2*w,r.height-2*h)}return e.matches('.tb')?e.getBoundingClientRect():q.getBoundingClientRect()},n=['.ro','.di','.cb','.tm','.note','.num b span','.nr em','.sg.pl','.sg.mi','.delta'].map(s=>[s,p.querySelector(s)]).filter(x=>x[1]&&x[1].textContent+x[1].children.length!=='0'&&getComputedStyle(x[1]).display!=='none'&&getComputedStyle(x[1]).opacity!=='0').map(x=>[x[0],R(x[1])]);const o=[];n.forEach(([a,x],i)=>n.slice(i+1).forEach(([b,y])=>{const w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>2&&h>2)o.push(a+'×'+b+' '+w.toFixed()+'x'+h.toFixed())}));return o.join(' / ')}).filter(Boolean)""")
+        return g.evaluate("""[...document.querySelectorAll('.p')].map(p=>{const R=e=>{const q=document.createRange();q.selectNodeContents(e);if(e.matches('.sg'))return e.firstChild.getBoundingClientRect();if(e.matches('.num span')){const r=q.getBoundingClientRect(),od=(D=>D)(getComputedStyle(p.querySelector('.in')).getPropertyValue('--r')),v=parseFloat(od)%180===0,k=.14,w=v?0:r.width*k,h=v?r.height*k:0;return new DOMRect(r.x+w,r.y+h,r.width-2*w,r.height-2*h)}return e.matches('.tb,.tm')?e.getBoundingClientRect():q.getBoundingClientRect()},n=['.ro','.di','.cb','.tm','.note','.num b span','.nr em','.sg.pl','.sg.mi','.delta'].map(s=>[s,p.querySelector(s)]).filter(x=>x[1]&&x[1].textContent+x[1].children.length!=='0'&&getComputedStyle(x[1]).display!=='none'&&getComputedStyle(x[1]).opacity!=='0').map(x=>[x[0],R(x[1])]);const o=[];n.forEach(([a,x],i)=>n.slice(i+1).forEach(([b,y])=>{const w=Math.min(x.right,y.right)-Math.max(x.left,y.left),h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(w>2&&h>2)o.push(a+'×'+b+' '+w.toFixed()+'x'+h.toFixed())}));return o.join(' / ')}).filter(Boolean)""")
     g.goto('http://127.0.0.1:8129/');g.wait_for_timeout(500);g.tap('#sheet [data-x=close]');S('1');print('引き継ぎ',V(),T(),[x['a'] for x in st()['ps']],[x['f'] for x in st()['ps']])
     print('遅い2回',dbl(0,600),'速い2回→',dbl(0),'もう一度',dbl(0));g.tap('[data-p="0"] .sg.pl');print('+1',V(),[(h.get('from'),h.get('to')) for h in st()['hist'][:3]])
     g.tap('[data-a=menu]');g.wait_for_timeout(450);S('2',0);g.fill('#stv','35');g.press('#stv','Enter');g.wait_for_timeout(100);g.tap('[data-st="1"]');shut();print('36へ',dbl(0),dbl(1))
@@ -50,9 +50,21 @@ with sync_playwright() as p:
     menu('#sheet [data-n="3"]','[data-x=new]');S('16');print('n3',over())
     menu('#sheet [data-n="1"]','[data-x=new]');pick(0,'poison','energy','mon','ini','tax');g.tap('[data-s=mon]');S('17');print('n1',over(),dbl(0))
     menu('[data-ori=land]');g.set_viewport_size({'width':844,'height':390});S('18');print('n1横',over());menu('#sheet [data-n="2"]','[data-x=new]');pick(1,'poison','mon');S('19');g.tap('[data-p="1"] .di');g.wait_for_timeout(1700);S('20',0);g.touchscreen.tap(400,8);g.wait_for_timeout(400);menu('#sheet [data-n="4"]','[data-x=new]');S('21');print('n4横',over())
-    g.evaluate("0");print('err',er,g.evaluate("localStorage.getItem('mtg-life-err')"));b.close()
+    # 向き
+    NR=lambda:g.evaluate("getComputedStyle(document.querySelector('nav')).getPropertyValue('--nr')")
+    g.set_viewport_size({'width':390,'height':844});menu('[data-ori=port]','#sheet [data-n="2"]','[data-x=new]');print('nav 向かい合わせ',NR());g.tap('[data-ro="0"]');g.wait_for_timeout(700);print('ばらばら',NR());g.tap('[data-ro="0"]');S('22',900);print('全員180',NR(),over())
+    for i in(0,1):g.tap(f'[data-ro="{i}"]');g.wait_for_timeout(650)
+    S('23',900);print('全員270',NR(),over());g.reload();g.wait_for_timeout(500);print('開き直し',NR())
+    for i in(0,1):g.tap(f'[data-ro="{i}"]');g.wait_for_timeout(650)
+    S('24',900);print('全員0',NR())
+    menu('#sheet [data-n="4"]','[data-x=new]')
+    for i in range(4):
+        while g.evaluate(f"document.querySelector('[data-p=\"{i}\"] .in').style.getPropertyValue('--r')")!='0deg':g.tap(f'[data-ro="{i}"]');g.wait_for_timeout(700)
+    menu('[data-opt=cs]');pick(1,'poison','mon','energy','rad');g.tap('.pp');g.evaluate("(()=>{})()");S('25');print('n4全員0',over());g.tap('.pp')
+    g.evaluate("document.querySelectorAll('.tm').forEach(e=>{e.classList.add('h','ms');e.firstChild.textContent='1:23:45';e.children[1].hidden=false;e.children[1].textContent='.67'})");g.tap('[data-a=pause]');print('時:分:秒の幅',g.evaluate("[...document.querySelectorAll('.tm')].map(e=>e.scrollWidth+'/'+e.clientWidth).join()"))
+    print('err',er,g.evaluate("localStorage.getItem('mtg-life-err')"));b.close()
 def mk(l,w,h,c):
     o=Image.new('RGB',((w+8)*c,(h+8)*-(-len(l)//c)),'#777')
     for i,n in enumerate(l):o.paste(Image.open(f'u{n}.png').resize((w,h),1),(i%c*(w+8)+4,i//c*(h+8)+4))
     return o
-mk(['1','2','3','4','5','6','7','8'],390,844,4).save('q1.png');mk(['9','10','11','12','13','14','15','16'],390,844,4).save('q2.png');mk(['18','19','20','21'],844,390,2).save('q3.png');Image.open('u17.png').save('q4.png')
+mk(['1','2','3','4','5','6','7','8'],390,844,4).save('q1.png');mk(['9','10','11','12','13','14','15','16'],390,844,4).save('q2.png');mk(['18','19','20','21'],844,390,2).save('q3.png');mk(['17','22','23','24','25'],390,844,5).save('q4.png')
