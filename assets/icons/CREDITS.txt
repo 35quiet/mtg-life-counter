@@ -6,3 +6,6 @@ https://game-icons.net  https://creativecommons.org/licenses/by/3.0/
 統率者税 crown-coin / ストーム lightning-storm / 指輪の誘惑 ring / 速度 speedometer
 統治者 crown / イニシアチブ dungeon-gate / 都市の承認 modern-city / 統率者ダメージ crossed-swords
 ダイス perspective-dice-six-faces-random
+
+自分のカウンター用(同じく game-icons.net、CC BY 3.0):
+人 person / 兵士 swordman / 獣の目 beast-eye / 狼 wolf-howl / ドラゴン dragon-head / ゴブリン goblin-head / ゾンビ raise-zombie / 幽霊 ghost / コウモリ bat / 猫 cat / 翼 angel-wings / 歯車 cog / 剣 broadsword / 短剣 plain-dagger / 盾 shield / どくろ skull-crossed-bones / 墓石 tombstone / 魔法書 spell-book / 巻物 scroll-quill / カード card-draw / 鍵 key / 宝石 cut-diamond / コイン two-coins / りんご shiny-apple / 虫めがね magnifying-glass / しずく drop / 炎 fire / 山 mountains / 木 pine-tree / 太陽 sun / 月 moon / 芽 sprout / 薬 round-potion / 砂時計 hourglass / ハート hearts / 星 round-star / クローバー clover
